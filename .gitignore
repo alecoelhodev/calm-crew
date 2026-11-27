@@ -1,0 +1,30 @@
+# Build output
+dist/
+out-tsc/
+tmp/
+coverage/
+.angular/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Environment files: secrets never live in the repo
+.env
+.env.*
+!.env.example
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# System
+.DS_Store
+Thumbs.db

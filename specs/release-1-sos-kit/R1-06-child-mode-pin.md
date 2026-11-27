@@ -1,0 +1,27 @@
+# R1-06: Child mode and PIN
+**Release:** 1 · **Depends on:** R1-04, R1-05, R1-14 · **MVP plan ref:** Users and modes
+**Design:** [04-design.md](../04-design.md) · canvas boards `NinoInicio`, `NinoSalir`, `PinInicial`, `Ajustes`
+
+## Goal
+One tap puts the app into child mode, and only the 4-digit PIN gets the parent back out.
+
+## Scope
+- PIN setup on first run (enter twice). Store `pinHash` and `pinSalt` in `settings`: PBKDF2-SHA-256 through Web Crypto, 16-byte random salt, at least 600,000 iterations. Compare in constant time.
+- Lockout: after 5 wrong tries, lock for 1 minute, doubling each time up to 15 minutes. Store the count and lock time in `settings` so a reload doesn't reset it.
+- `childModeGuard`: while child mode is on (flag in `settings`), every non-`/nino` route redirects to `/nino`.
+- Exit: a small, hard-to-find corner button opens the PIN pad. The pad uses digits only, no text the child must read.
+- Child-mode shell per the `NinoInicio` board: no text; home/lock button top left, speaker top right; chunky tiles (≥ 88 px, white border, hard shadow); Kiko (R1-14) on his branch; spoken prompts on tap.
+- PIN pad per the `NinoSalir` board (small decorative Kiko, digits only).
+- Headphone volume cap in child mode: `HTMLAudioElement.volume` set to `settings.childVolumeCap` (default 0.6).
+- "Olvidé mi PIN": a reset that requires answering a parent-only question you set, or clearing site data (documented in the screen).
+
+## Out of scope
+- Server-side PIN (R5-04).
+
+## Acceptance checks
+- [ ] Enter child mode, reload, use the back button and type `/` in the URL: still in child mode.
+- [ ] Correct PIN exits; 5 wrong PINs lock the pad and the lock survives a reload.
+- [ ] The PIN is not readable in IndexedDB (only hash and salt).
+
+## Tests
+- Hash and verify round trip; wrong PIN fails; lockout timing and doubling; guard redirects.

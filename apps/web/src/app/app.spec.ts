@@ -1,0 +1,18 @@
+import { TestBed } from '@angular/core/testing';
+import { newId } from '@calmcrew/domain';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+  });
+
+  it('creates the app shell', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('resolves @calmcrew/domain through the workspace', () => {
+    expect(newId()).toMatch(/^[0-9a-f-]{36}$/);
+  });
+});
