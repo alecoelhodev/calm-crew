@@ -1,5 +1,7 @@
 # Audio check on your phone (R1-03)
 
+> The `/audio-check` page was removed after the gate (ADR 0002). To re-run this test, restore it from commit `0e0482b`: `git checkout 0e0482b -- apps/web/src/app/dev apps/web/src/app/app.routes.ts`.
+
 The test answers one question: **does music keep playing, track after track, with the phone locked and no signal?** Record the results in [ADR 0002](../adr/0002-ios-audio.md).
 
 ## 1. Put the page on your phone

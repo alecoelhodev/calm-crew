@@ -34,6 +34,6 @@ iPhone log not pasted. Result reported by the parent after running the checks in
 ## Follow-ups
 
 - Headphones and real MP3s weren't tested. Repeat check 1 with both during the R1-13 release gate.
-- Record the iOS version when the R1-13 gate runs, and re-run the check after each major iOS update (it's in git history: commit "Add audio check page").
+- Record the iOS version when the R1-13 gate runs, and re-run the check after each major iOS update (restore the page from commit `0e0482b`).
 - The phone is an iPhone, so the R1-13 manual tests run on it first; Android stays a nice-to-have until other families join.
 - The `/audio-check` page is removed now that the gate is decided.
