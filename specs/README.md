@@ -14,7 +14,7 @@ These are the task specs for building the app described in [`../CalmCrew MVP Pla
 | The auth approach is decided in R5-01. | — |
 | No package versions are pinned here. R1-01 checks current stable releases and security advisories and pins exact versions. | — |
 
-Open questions carried over from the MVP plan: iPhone or Android, which Spanish she hears at home, a Spanish-speaking clinician to review the scripts, and whether other families will ever use the app.
+Open questions carried over from the MVP plan (the phone is an **iPhone**, and the PWA passed the background-audio check, see ADR 0002): which Spanish she hears at home, a Spanish-speaking clinician to review the scripts, and whether other families will ever use the app.
 
 ## Cross-cutting docs
 
@@ -33,7 +33,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 | --- | --- | --- |
 | R1-01 | [Version and advisory check, pin dependencies](release-1-sos-kit/R1-01-version-check.md) | done |
 | R1-02 | [Workspace scaffold](release-1-sos-kit/R1-02-workspace-scaffold.md) | done |
-| R1-03 | [Audio check on your phone (gate)](release-1-sos-kit/R1-03-audio-check.md) | todo |
+| R1-03 | [Audio check on your phone (gate)](release-1-sos-kit/R1-03-audio-check.md) | done |
 | R1-04 | [App shell, PWA, Spanish language file](release-1-sos-kit/R1-04-app-shell.md) | todo |
 | R1-14 | [Kiko mascot component](release-1-sos-kit/R1-14-kiko-mascot.md) (do right after R1-04) | todo |
 | R1-05 | [Local data layer (Dexie)](release-1-sos-kit/R1-05-local-data-layer.md) | todo |

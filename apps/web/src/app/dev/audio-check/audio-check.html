@@ -1,0 +1,87 @@
+<main class="page">
+  <h1>Prueba de audio <small>(temporal · R1-03)</small></h1>
+
+  <section class="card status" aria-label="Estado">
+    <p>
+      Conexión: <strong>{{ online() ? 'en línea' : 'sin conexión' }}</strong> · Sin conexión listo:
+      <strong>{{ offlineReady() ? 'sí' : 'no (recarga una vez con conexión)' }}</strong>
+    </p>
+    @if (storage(); as s) {
+      <p>
+        Almacenamiento: {{ s.usedMb }} MB de {{ s.quotaMb }} MB · Persistente:
+        <strong>{{ s.persisted ? 'sí' : 'no' }}</strong>
+      </p>
+      @if (!s.persisted) {
+        <button type="button" (click)="requestPersist()">Pedir almacenamiento persistente</button>
+      }
+    }
+  </section>
+
+  <section class="card" aria-labelledby="tracks-h">
+    <h2 id="tracks-h">Pistas ({{ tracks().length }})</h2>
+    <ol class="tracks">
+      @for (track of tracks(); track track.id) {
+        <li [class.playing]="current()?.id === track.id">
+          {{ track.title }}
+          <span class="muted">· {{ track.source }} · {{ sizeMb(track.blob) }} MB</span>
+        </li>
+      } @empty {
+        <li class="muted">Sin pistas todavía.</li>
+      }
+    </ol>
+    <div class="row">
+      <button type="button" [disabled]="busy()" (click)="createToneTracks()">
+        Crear 4 pistas de prueba (5 min)
+      </button>
+      <label class="file">
+        Añadir mis MP3
+        <input
+          #files
+          type="file"
+          accept="audio/*"
+          multiple
+          [disabled]="busy()"
+          (change)="addFiles(files)"
+        />
+      </label>
+      <button type="button" class="secondary" (click)="clearTracks()">Borrar pistas</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="player-h">
+    <h2 id="player-h">Reproducir</h2>
+    <p>
+      Sonando: <strong>{{ current()?.title ?? '—' }}</strong>
+    </p>
+    <div class="row">
+      <button type="button" [disabled]="!tracks().length" (click)="playAll()">
+        Reproducir todo
+      </button>
+      <button type="button" class="secondary" [disabled]="!current()" (click)="toggle()">
+        Pausa / Seguir
+      </button>
+      <button type="button" class="secondary" [disabled]="!current()" (click)="next()">
+        Siguiente
+      </button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="log-h">
+    <h2 id="log-h">Registro</h2>
+    <p class="muted">
+      Se guarda en el teléfono: revisa aquí que los cambios de pista ocurrieron con la pantalla
+      bloqueada.
+    </p>
+    <div class="row">
+      <button type="button" class="secondary" (click)="copyLog()">Copiar registro</button>
+      <button type="button" class="secondary" (click)="clearLog()">Borrar registro</button>
+    </div>
+    <ul class="log">
+      @for (entry of log(); track $index) {
+        <li>
+          <time>{{ time(entry.at) }}</time> {{ entry.message }}
+        </li>
+      }
+    </ul>
+  </section>
+</main>
