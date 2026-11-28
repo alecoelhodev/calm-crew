@@ -15,6 +15,10 @@ One tap puts the app into child mode, and only the 4-digit PIN gets the parent b
 - Headphone volume cap in child mode: `HTMLAudioElement.volume` set to `settings.childVolumeCap` (default 0.6). Applied to spoken prompts through `ChildMode.volume()`. **iOS Safari ignores `HTMLAudioElement.volume`**, so the cap has no effect on iPhone; R1-07's `AudioService` must test a Web Audio `GainNode` on the phone (it may stop lock-screen playback, so check against ADR 0002).
 - "Olvidé mi PIN": a reset that requires answering a parent-only question you set, or clearing site data (documented in the screen). **Not built yet:** the question picker and the reset screen have no canvas board, so they wait for design approval. Until then, the only reset is clearing the site data.
 
+## Decisions (2026-11-28)
+- **SOS stays behind the PIN while child mode is on**, as the guard does now. Revisit later.
+- **"Olvidé mi PIN" is deferred.** No canvas boards yet; until then the only reset is clearing site data. Revisit later.
+
 ## Out of scope
 - Server-side PIN (R5-04).
 
