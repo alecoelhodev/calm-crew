@@ -1,0 +1,21 @@
+<div class="screen">
+  <router-outlet />
+</div>
+<nav [attr.aria-label]="'nav.label' | transloco">
+  @for (item of items; track item.path) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      #rla="routerLinkActive"
+      [class.sos]="item.sos"
+      [attr.aria-label]="item.label | transloco"
+    >
+      <calm-icon [name]="item.icon" />
+      @if (rla.isActive) {
+        <span aria-hidden="true">{{ item.label | transloco }}</span>
+      }
+    </a>
+  }
+</nav>

@@ -40,9 +40,9 @@ CalmCrew/
           sos/              SOS flow, rumble button
           reconnect/        drawing, incident log, weekly summary
           child/            child-mode shell and its screens
-      src/assets/
-        i18n/es.json
-        audio/ coloring/ pictures/
+      src/i18n/es.json        translations, bundled
+      src/styles/             _tokens.scss, generated M3 palettes
+      public/                 manifest, icons, audio/, coloring/, pictures/ (served and cached by ngsw)
     api/                    NestJS GraphQL API (created in R5-02)
   packages/
     domain/                 entity types, id helper, pure logic shared by web and api

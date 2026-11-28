@@ -6,14 +6,14 @@
 An installable Spanish app with three tabs, a large SOS button on every parent screen, and a home-screen shortcut straight to SOS that works offline.
 
 ## Scope
-- `@angular/service-worker`: `ngsw-config.json` pre-caches the app shell, `assets/i18n`, `assets/audio/prompts`, preset pictures; lazy-caches library audio and coloring pages.
+- `@angular/service-worker`: `ngsw-config.json` pre-caches the app shell (translations are bundled in it), `public/audio/prompts`, preset pictures; lazy-caches library audio and coloring pages.
 - `manifest.webmanifest`: name "CalmCrew", `lang: "es"`, icons, `display: standalone`, `shortcuts: [{ name: "SOS", url: "/sos" }]`.
 - Transloco with `es.json` as the only language; a lint rule or test that fails on hard-coded text in templates.
 - Routes: `/` (Prepárate · SOS · Reconecta tabs), `/sos`, `/nino` (placeholder), all lazy-loaded except `/sos`, which is eager so it opens fast.
 - `SosButtonComponent` on every parent screen, matching the design: the large red card on home, the red pill in sub-screen headers, the red icon in the bottom nav.
-- Angular Material (M3) theme from the tokens in [04-design.md](../04-design.md) (`styles/_tokens.scss`), Nunito bundled in `assets/fonts`, a shared `IconComponent` with the design's stroke icons.
+- Angular Material (M3) theme from the tokens in [04-design.md](../04-design.md) (`styles/_tokens.scss`), Nunito bundled from `@fontsource-variable/nunito` (Latin file only, emitted to `media/`), a shared `IconComponent` with the design's stroke icons.
 - Parent layout components from the design: pill bottom nav (Prepárate · SOS · Reconecta · Ajustes), sub-screen header (back · title · SOS pill). Build `Main` and `Ajustes` to match their boards (content can be placeholders until later tasks).
-- `SpokenPromptService`: plays `assets/audio/prompts/<key>.mp3` if it exists, else `speechSynthesis` with an `es-*` voice.
+- `SpokenPromptService`: plays `/audio/prompts/<key>.mp3` (`public/audio/prompts/`) if it exists, else `speechSynthesis` with an `es-*` voice.
 - No flashing animations; `prefers-reduced-motion` respected.
 - Safety and scope note in Ajustes: "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH."
 
@@ -31,3 +31,6 @@ An installable Spanish app with three tabs, a large SOS button on every parent s
 
 ## Tests
 - `SpokenPromptService` falls back to text-to-speech when the MP3 is missing.
+
+## Notes
+- iPhone Safari ignores manifest `shortcuts`. While `/sos` is open the app points `<link rel="manifest">` and the touch icon at `sos.webmanifest` / the red SOS icon, so **Share → Add to Home Screen from the SOS screen** creates a second icon that opens straight to SOS. Confirm this on the iPhone during R1-13.

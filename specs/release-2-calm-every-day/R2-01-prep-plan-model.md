@@ -8,7 +8,7 @@ One data model and step runner shared by get-ready activities (R2-02) and waitin
 ## Scope
 - Dexie v2: add `prepPlan`, `checkIn`, `coloringProgress` with upgrade function.
 - `PrepPlan` and `PrepStep` types in `packages/domain`. Step kinds: `story_card`, `breathing_song`, `choice`, `voice_rehearsal`, `coloring`, `plan_b`, `rules`, `song_timer`. Each has typed props (for example `story_card { pictureId, promptKey | voiceClipId }`, `choice { options: pictureId[] }`).
-- Templates as JSON in `assets/prep-templates/`: `almuerzo`, `bano`, `salir-de-casa`, `hora-de-dormir` (text from [03-content.md](../03-content.md), Spanish).
+- Templates as JSON in `src/content/prep-templates/` (bundled): `almuerzo`, `bano`, `salir-de-casa`, `hora-de-dormir` (text from [03-content.md](../03-content.md), Spanish).
 - `PrepRunnerComponent` in child mode: shows one step at a time, child taps to advance, every step spoken; uses `NextStepCardComponent`, `AudioService`, `VoiceRecorderService`.
 - Parent editor: create a plan from a template, reorder or remove steps, record your own voice for any story card.
 

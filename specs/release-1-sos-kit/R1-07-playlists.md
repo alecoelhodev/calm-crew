@@ -10,7 +10,7 @@ You can add your own songs and voice recordings, tag them, and arrange the energ
 - Add a track: (a) pick an audio file (`accept="audio/*"`, max 30 MB, reject other types by checking the first bytes, not only the extension); (b) record your voice with MediaRecorder; (c) choose from library tracks.
 - Tag each track: title, BPM (number, or a tap-tempo helper), energy 1–5. Uploaded and recorded tracks are stored in `BlobStore`.
 - `AudioService` (core, single instance): `playQueue(trackIds, { onEnd })`, `pause`, `resume`, `next`, `stop`, current-track signal; Media Session metadata and handlers; applies the child volume cap when child mode is on.
-- Library tracks: `assets/audio/library/` + `library-manifest.json` (a few placeholder tracks with a license note until content is ready, see [03-content.md](../03-content.md)).
+- Library tracks: `public/audio/library/` + `library-manifest.json` (a few placeholder tracks with a license note until content is ready, see [03-content.md](../03-content.md)).
 
 ## Out of scope
 - The slowing sequence (R1-08). Streaming services (deferred to v2).

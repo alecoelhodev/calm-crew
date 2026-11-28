@@ -7,7 +7,7 @@ At the first signs, you tap "Rumbling" and get one suggested move in 10 seconds,
 
 ## Scope
 - Dexie v3: add `moveOutcome` and `routine` (for R3-03).
-- 8 moves in `assets/rumble-moves.es.json`: two choices, cut the demand, energy-out song, movement break, snack check, quiet spot, calm coloring, hug offer. Each has a short parent line and, where it fits, an action (energy-out song plays `energy_out`; calm coloring opens R2-04).
+- 8 moves in `src/content/rumble-moves.es.json` (bundled): two choices, cut the demand, energy-out song, movement break, snack check, quiet spot, calm coloring, hug offer. Each has a short parent line and, where it fits, an action (energy-out song plays `energy_out`; calm coloring opens R2-04).
 - **Rumbling** button on parent home, next to SOS.
 - `rankMoves(outcomes, now)` in `packages/domain`: score = (helped + 1) / (tries + 2), with outcomes older than 60 days weighted half. Ties keep the default order. Show the top move; swipe for the second.
 - One minute after a move: a notification or in-app prompt "¿Ayudó?" Sí / No → saves `moveOutcome`.

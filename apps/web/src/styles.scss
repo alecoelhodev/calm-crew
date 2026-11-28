@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as theme;
+@use './styles/tokens';
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: Nunito,
+      density: 0,
+    )
+  );
+  // Pin Material's key roles to the exact design colors.
+  @include mat.theme-overrides(
+    (
+      primary: var(--cc-primary),
+      on-primary: var(--cc-on-primary),
+      primary-container: var(--cc-primary-container),
+      on-primary-container: var(--cc-on-primary-container),
+      surface: var(--cc-surface),
+      on-surface: var(--cc-ink),
+      on-surface-variant: var(--cc-muted),
+      outline-variant: var(--cc-outline),
+    )
+  );
+}
+
+body {
+  margin: 0;
+  background: var(--cc-surface);
+  color: var(--cc-ink);
+  font-family: var(--cc-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

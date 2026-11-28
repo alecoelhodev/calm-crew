@@ -34,7 +34,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 | R1-01 | [Version and advisory check, pin dependencies](release-1-sos-kit/R1-01-version-check.md) | done |
 | R1-02 | [Workspace scaffold](release-1-sos-kit/R1-02-workspace-scaffold.md) | done |
 | R1-03 | [Audio check on your phone (gate)](release-1-sos-kit/R1-03-audio-check.md) | done |
-| R1-04 | [App shell, PWA, Spanish language file](release-1-sos-kit/R1-04-app-shell.md) | todo |
+| R1-04 | [App shell, PWA, Spanish language file](release-1-sos-kit/R1-04-app-shell.md) | done (install on iPhone to confirm) |
 | R1-14 | [Kiko mascot component](release-1-sos-kit/R1-14-kiko-mascot.md) (do right after R1-04) | todo |
 | R1-05 | [Local data layer (Dexie)](release-1-sos-kit/R1-05-local-data-layer.md) | todo |
 | R1-06 | [Child mode and PIN](release-1-sos-kit/R1-06-child-mode-pin.md) | todo |
@@ -111,7 +111,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 - **One task, one session, one branch.** Read the task, 00-architecture.md and the relevant part of 01-data-model.md before starting.
 - **Always build views and pages from the approved design** ([04-design.md](04-design.md) and the canvas boards named in the task's **Design** line). Use the design tokens and Angular Material components listed there; don't invent layouts, colors or components. A screen that isn't drawn yet is composed from the documented patterns and added to the canvas for approval. A UI task is done only when the screen matches its board side by side.
 - **Done means:** every acceptance check passes, tests pass (`npm test`), lint passes (`npm run lint`), and the status above is updated.
-- **All child-facing text and audio is in Spanish**, and every phrase lives in `apps/web/src/assets/i18n/es.json`. No hard-coded UI strings.
+- **All child-facing text and audio is in Spanish**, and every phrase lives in `apps/web/src/i18n/es.json` (bundled into the app so it works offline). `npm run lint` fails on hard-coded template text and on raw colors in component styles. No hard-coded UI strings.
 - **No network calls in Releases 1–4.** The only requests the app makes are for its own cached assets.
 - **Tests** cover new logic, bug fixes and edge cases; skip trivial wiring.
 - **Human review** of every auth, data-access and upload change before merging.

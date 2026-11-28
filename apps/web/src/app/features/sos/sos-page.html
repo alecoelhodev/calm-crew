@@ -1,0 +1,27 @@
+<div class="page">
+  <header>
+    <a class="close" routerLink="/" [attr.aria-label]="'sosPage.close' | transloco">
+      <calm-icon name="back" />
+    </a>
+  </header>
+
+  <div class="safe">
+    <h1>{{ 'sosPage.safeTitle' | transloco }}</h1>
+    <p>{{ 'sosPage.safeText' | transloco }}</p>
+    <p class="placeholder">{{ 'sosPage.placeholder' | transloco }}</p>
+  </div>
+
+  <div class="calls">
+    <p>{{ 'sosPage.dangerLabel' | transloco }}</p>
+    <div class="call-row">
+      <a class="call emergency" href="tel:911">
+        <span class="num">{{ 'sosPage.call911' | transloco }}</span>
+        <span>{{ 'sosPage.call911Hint' | transloco }}</span>
+      </a>
+      <a class="call" href="tel:988">
+        <span class="num">{{ 'sosPage.call988' | transloco }}</span>
+        <span>{{ 'sosPage.call988Hint' | transloco }}</span>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<header>
+  <div class="greeting">
+    <h1>{{ 'home.title' | transloco }}</h1>
+    <p>{{ 'home.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+<main>
+  <section class="quick" [attr.aria-label]="'home.quickHelp' | transloco">
+    <calm-sos-button />
+    <a class="rumble" routerLink="/rumbling">
+      <calm-icon name="pulse" />
+      <span class="rumble-label">{{ 'home.rumble' | transloco }}</span>
+      <span class="rumble-hint">{{ 'home.rumbleHint' | transloco }}</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="prep-h">
+    <h2 id="prep-h">{{ 'home.prepareHeading' | transloco }}</h2>
+    <div class="tiles">
+      @for (tile of tiles; track tile.path) {
+        <a class="tile" [class]="tile.tone" [routerLink]="tile.path">
+          <span class="tile-icon"><calm-icon [name]="tile.icon" /></span>
+          <span class="tile-label">{{ tile.label | transloco }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="check-in" [attr.aria-label]="'home.checkInTitle' | transloco">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="check-in-text">
+      <span class="check-in-title">{{ 'home.checkInTitle' | transloco }}</span>
+      <span class="check-in-sub">{{ 'home.checkInEmpty' | transloco }}</span>
+    </div>
+  </section>
+
+  <section class="backup" [attr.aria-label]="'home.backupLabel' | transloco">
+    <calm-icon name="download" />
+    <span class="backup-text">{{ 'home.backupNever' | transloco }}</span>
+    <a routerLink="/ajustes">{{ 'home.backupAction' | transloco }}</a>
+  </section>
+</main>
