@@ -44,6 +44,16 @@ describe('AudioService', () => {
   beforeEach(async () => {
     name = `test-${crypto.randomUUID()}`;
     vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('fetch', (url: string) =>
+      Promise.resolve(
+        new Response(url.endsWith('missing.wav') ? null : 'wav', {
+          status: url.endsWith('missing.wav') ? 404 : 200,
+        }),
+      ),
+    );
+    let n = 0;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:track-${++n}`);
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
     TestBed.configureTestingModule({
       providers: [{ provide: CalmDb, useValue: new CalmDb(name, []) }],
     });
@@ -54,6 +64,7 @@ describe('AudioService', () => {
 
   afterEach(async () => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     TestBed.inject(CalmDb).close();
     await CalmDb.delete(name);
   });
@@ -62,7 +73,7 @@ describe('AudioService', () => {
     const service = TestBed.inject(AudioService);
     const onEnd = vi.fn();
     await service.playQueue(['a', 'b'], { onEnd });
-    expect(FakeAudio.last.src).toBe('/audio/library/a.wav');
+    expect(FakeAudio.last.src).toBe('blob:track-2');
     expect(service.current()?.title).toBe('Uno');
 
     FakeAudio.last.end();
@@ -97,5 +108,31 @@ describe('AudioService', () => {
     await service.playQueue(['b']);
     await older;
     expect(service.current()?.title).toBe('Dos');
+  });
+
+  it('plays library files from a blob URL and revokes it when moving on', async () => {
+    const service = TestBed.inject(AudioService);
+    await service.playQueue(['a', 'b']);
+    expect(FakeAudio.last.src).toBe('blob:track-2');
+
+    FakeAudio.last.end();
+    await flush();
+    expect(FakeAudio.last.src).toBe('blob:track-3');
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:track-2');
+  });
+
+  it('skips a library file the server no longer has', async () => {
+    const repos = TestBed.inject(Repositories);
+    await repos.track.put({ ...track('m', 'Falta'), fileKey: 'audio/library/missing.wav' });
+    const service = TestBed.inject(AudioService);
+    await service.playQueue(['m', 'b']);
+    expect(service.current()?.title).toBe('Dos');
+  });
+
+  it('starts playing inside the tap, before loading the track, so iOS allows it', () => {
+    const service = TestBed.inject(AudioService);
+    void service.playQueue(['a']);
+    expect(FakeAudio.last.play).toHaveBeenCalledOnce();
+    expect(FakeAudio.last.src).toBe('blob:track-1');
   });
 });

@@ -23,6 +23,7 @@ export class AudioService {
   private index = -1;
   private onEnd?: () => void;
   private objectUrl: string | null = null;
+  private unlocked = false;
   /** Bumped by playQueue and stop, so a track still loading for an older queue doesn't start. */
   private run = 0;
 
@@ -41,7 +42,9 @@ export class AudioService {
     this.registerMediaSession();
   }
 
+  /** Call straight from a tap handler (before any other await) so iOS allows playback. */
   async playQueue(trackIds: readonly string[], options: QueueOptions = {}): Promise<void> {
+    this.unlock();
     this.run++;
     this.queue = [...trackIds];
     this.onEnd = options.onEnd;
@@ -54,6 +57,7 @@ export class AudioService {
   }
 
   async resume(): Promise<void> {
+    this.unlock();
     await this.audio.play();
   }
 
@@ -79,7 +83,7 @@ export class AudioService {
       const track = await this.repos.track.get(this.queue[this.index]);
       const src = track && !track.deletedAt ? await this.sourceFor(track) : null;
       if (run !== this.run) {
-        if (src?.startsWith('blob:')) URL.revokeObjectURL(src);
+        if (src) URL.revokeObjectURL(src);
         return;
       }
       if (!track || !src) continue;
@@ -95,17 +99,40 @@ export class AudioService {
     onEnd?.();
   }
 
+  /**
+   * Every track plays from a blob URL. Library files are fetched whole first: Safari won't play
+   * media from a URL whose server (or the service worker's cache) ignores range requests.
+   */
   private async sourceFor(track: Track): Promise<string | null> {
-    if (track.source === 'library') return `/${track.fileKey}`;
-    const blob = await this.blobs.get(track.fileKey);
+    const blob =
+      track.source === 'library'
+        ? await this.fetchLibraryFile(track.fileKey)
+        : await this.blobs.get(track.fileKey);
     return blob ? URL.createObjectURL(blob) : null;
+  }
+
+  private async fetchLibraryFile(fileKey: string): Promise<Blob | null> {
+    const response = await fetch(`/${fileKey}`);
+    return response.ok ? response.blob() : null;
   }
 
   private setSource(src: string | null): void {
     if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
-    this.objectUrl = src?.startsWith('blob:') ? src : null;
+    this.objectUrl = src;
     if (src) this.audio.src = src;
     else this.audio.removeAttribute('src');
+  }
+
+  /**
+   * iOS only plays audio when play() runs inside the tap itself, but a track loads from
+   * IndexedDB first. Playing a silent clip synchronously in the tap unlocks this element,
+   * and later play() calls on it (next tracks too, even with the screen locked) are allowed.
+   */
+  private unlock(): void {
+    if (this.unlocked) return;
+    this.unlocked = true;
+    this.setSource(URL.createObjectURL(silentWav()));
+    this.audio.play().catch(() => undefined);
   }
 
   private updateMetadata(track: Track): void {
@@ -124,4 +151,26 @@ export class AudioService {
     navigator.mediaSession.setActionHandler('nexttrack', () => void this.next());
     navigator.mediaSession.setActionHandler('stop', () => this.stop());
   }
+}
+
+/** 0.1 s of 8 kHz mono silence as a WAV file. */
+function silentWav(): Blob {
+  const samples = 800;
+  const view = new DataView(new ArrayBuffer(44 + samples));
+  const text = (offset: number, value: string) =>
+    [...value].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));
+  text(0, 'RIFF');
+  view.setUint32(4, 36 + samples, true);
+  text(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, 8000, true);
+  view.setUint32(28, 8000, true);
+  view.setUint16(32, 1, true);
+  view.setUint16(34, 8, true);
+  text(36, 'data');
+  view.setUint32(40, samples, true);
+  for (let i = 0; i < samples; i++) view.setUint8(44 + i, 128);
+  return new Blob([view.buffer], { type: 'audio/wav' });
 }
