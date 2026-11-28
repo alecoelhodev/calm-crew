@@ -13,6 +13,7 @@ export class SpokenPrompt {
   private readonly transloco = inject(TranslocoService);
   private readonly childMode = inject(ChildMode);
   private current: HTMLAudioElement | null = null;
+  private primed = false;
 
   async speak(key: string, onDone?: () => void): Promise<PromptOutcome> {
     this.stop();
@@ -37,6 +38,18 @@ export class SpokenPrompt {
         resolve();
       });
     });
+  }
+
+  /**
+   * iOS only allows speech after it has spoken once inside a tap. Call from a tap handler
+   * so later prompts (not started by a tap) are heard.
+   */
+  prime(): void {
+    if (this.primed || !('speechSynthesis' in window)) return;
+    this.primed = true;
+    const silent = new SpeechSynthesisUtterance(' ');
+    silent.volume = 0;
+    speechSynthesis.speak(silent);
   }
 
   stop(): void {

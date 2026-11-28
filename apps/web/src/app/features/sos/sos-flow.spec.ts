@@ -17,6 +17,8 @@ describe('SosFlow', () => {
     current: () => null,
   };
 
+  const speech = { speakToEnd: () => Promise.resolve(), stop: vi.fn(), prime: vi.fn() };
+
   const track = (
     id: string,
     bpm: number,
@@ -44,13 +46,15 @@ describe('SosFlow', () => {
     name = `test-${crypto.randomUUID()}`;
     picker.mockClear();
     audio.playQueue.mockClear();
+    audio.stop.mockClear();
+    speech.prime.mockClear();
     TestBed.configureTestingModule({
       providers: [
         SosFlow,
         { provide: CalmDb, useValue: new CalmDb(name, []) },
         { provide: SEQUENCE_PICKER, useValue: picker },
         { provide: AudioService, useValue: audio },
-        { provide: SpokenPrompt, useValue: { speakToEnd: () => Promise.resolve(), stop: vi.fn() } },
+        { provide: SpokenPrompt, useValue: speech },
       ],
     });
   });
@@ -111,5 +115,18 @@ describe('SosFlow', () => {
       'preset-rincon',
       'preset-colorear',
     ]);
+  });
+
+  it('stops music that was already playing when SOS opens', async () => {
+    await setup();
+    expect(audio.stop).toHaveBeenCalled();
+    expect(audio.playQueue).not.toHaveBeenCalled();
+  });
+
+  it('unlocks speech on the taps, so lines between tracks are heard on iPhone', async () => {
+    const flow = await setup();
+    flow.skipBreathing();
+    expect(speech.prime).toHaveBeenCalled();
+    expect(flow.step()).toBe('safety');
   });
 });

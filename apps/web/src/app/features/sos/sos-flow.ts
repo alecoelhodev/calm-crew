@@ -54,11 +54,23 @@ export class SosFlow {
   private readonly data = this.load();
   private scriptIndex = 0;
 
+  constructor() {
+    // A song from Música may still be playing; SOS music starts only on the energy tap.
+    this.end();
+  }
+
+  /** The Saltar tap: also unlocks speech for the lines between tracks. */
+  skipBreathing(): void {
+    this.prompt.prime();
+    this.finishBreathing();
+  }
+
   finishBreathing(): void {
     if (this.step() === 'breathe') this.step.set('safety');
   }
 
   confirmSafe(): void {
+    this.prompt.prime();
     if (this.step() === 'safety') this.step.set('energy');
   }
 
@@ -70,6 +82,7 @@ export class SosFlow {
   /** Call from the tap: music must start inside it on iPhone (ADR 0002). */
   chooseEnergy(energy: Energy): void {
     if (this.step() !== 'energy') return;
+    this.prompt.prime();
     this.step.set('music');
     if (this.loaded) {
       this.start(this.loaded, energy);

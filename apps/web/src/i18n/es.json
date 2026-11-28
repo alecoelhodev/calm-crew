@@ -195,8 +195,6 @@
     "rehearsal": "Ensayo · practicando en calma",
     "breatheTitle": "Primero tú",
     "breatheText": "Respira conmigo un minuto.",
-    "inhale": "Inhala",
-    "exhale": "Exhala",
     "inhaleWord": "Inhala",
     "exhaleWord": "Exhala",
     "breatheLeft": "Inhala 4 · exhala 6 · quedan {{ left }}",
@@ -204,7 +202,7 @@
     "safe": "Estamos a salvo",
     "text988": "Escribir al 988",
     "energyTitle": "¿Cómo está su energía?",
-    "energyText": "Toca un color. La música empieza ya.",
+    "energyText": "Toca un color. Empezamos a su ritmo y bajamos poco a poco.",
     "energyLevels": "Nivel de energía",
     "energy": {
       "5": "Muy alta",

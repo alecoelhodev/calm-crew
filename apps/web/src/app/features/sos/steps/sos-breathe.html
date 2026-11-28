@@ -18,7 +18,7 @@
 
 <p class="left" aria-live="off">{{ 'sos.breatheLeft' | transloco: { left: left() } }}</p>
 
-<button type="button" class="main" (click)="flow.finishBreathing()">
+<button type="button" class="main" (click)="flow.skipBreathing()">
   {{ 'sos.skip' | transloco }}
   <calm-icon name="forward" />
 </button>

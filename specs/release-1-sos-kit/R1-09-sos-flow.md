@@ -7,7 +7,7 @@ In a meltdown, music starts within 3 taps and 5 seconds of opening the app, offl
 
 ## Scope
 Route `/sos`, built as a step machine (a signal-based state service, one component per step):
-1. **Respira (parent):** 60-second breathing guide (breathe in 4, out 6) with audio. A **Saltar** button skips it in one tap.
+1. **Respira (parent):** 60-second breathing guide (breathe in 4, out 6), visual only (decided 2026-11-28: iPhone can't speak before the first tap). A **Saltar** button skips it in one tap.
 2. **Seguridad (always shown):** "Primero, a un lugar seguro." Buttons: **Estamos a salvo** (continue) · **Llamar al 911** (`tel:911`) · **Línea 988** (`tel:988`, `sms:988`). This step cannot be skipped or turned off.
 3. **Energía:** 5 large color buttons (energy 5 → 1). Tapping one starts music right away with `pickSlowingSequence`.
 4. **Música + guion:** the playlist plays; short spoken Spanish lines for age 5 play between tracks (from [03-content.md](../03-content.md)), not over the music.
@@ -26,7 +26,10 @@ Tap count from the home-screen shortcut: Saltar → Estamos a salvo → energy c
 - **988:** the board's single button calls `tel:988`; a small "Escribir al 988" link under it opens `sms:988`.
 - **Rehearsal** is `/sos?ensayo`, opened from a new row in Ajustes ("Ensayar el SOS"). Not on the canvas yet: approve or move it.
 - **Preset pictures** are SVG files in `public/pictures/presets/`, seeded as `picture` records (`kind: preset`) on every open, like library tracks.
-- **Breathing** speaks "Inhala"/"Exhala". iOS may stay silent until the first tap when SOS opens from the home screen (speech needs a gesture); the visual guide still runs.
+- **Breathing is visual only** (your choice after testing): iPhone blocks speech until the first tap, so a spoken guide would be silent when SOS opens from the home screen.
+- **Opening SOS stops any music already playing** (a song from Música kept playing before); SOS music starts only on the energy tap.
+- **Speech is unlocked on the Saltar / Estamos a salvo / color taps** (`SpokenPrompt.prime`), so the lines between tracks are heard on iPhone.
+- The energy step explains the choice: "Empezamos a su ritmo y bajamos poco a poco." 
 - **Done / close** stop the music and go home (Reconecta in R4-01).
 
 ## Out of scope

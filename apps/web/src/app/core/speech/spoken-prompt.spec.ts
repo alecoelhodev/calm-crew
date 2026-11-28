@@ -84,4 +84,12 @@ describe('SpokenPrompt', () => {
     await expect(spoken).resolves.toBeUndefined();
     vi.useRealTimers();
   });
+
+  it('prime speaks one silent utterance, once', () => {
+    const prompt = TestBed.inject(SpokenPrompt);
+    prompt.prime();
+    prompt.prime();
+    expect(speak).toHaveBeenCalledOnce();
+    expect(FakeUtterance.last.volume).toBe(0);
+  });
 });

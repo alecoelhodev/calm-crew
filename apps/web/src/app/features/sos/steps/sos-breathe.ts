@@ -3,13 +3,11 @@ import {
   Component,
   computed,
   DestroyRef,
-  effect,
   inject,
   output,
   signal,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { SpokenPrompt } from '../../../core/speech/spoken-prompt';
 import { Icon } from '../../../shared/icon/icon';
 import { SosFlow } from '../sos-flow';
 import { SosHeader } from './sos-header';
@@ -18,7 +16,7 @@ const TOTAL_SECONDS = 60;
 const INHALE = 4;
 const CYCLE = 10;
 
-/** Step 1, board `SosRespira`: one minute of breathing for the parent (in 4, out 6). */
+/** Step 1, board `SosRespira`: one minute of breathing for the parent (in 4, out 6), visual only. */
 @Component({
   selector: 'calm-sos-breathe',
   imports: [TranslocoPipe, Icon, SosHeader],
@@ -28,7 +26,6 @@ const CYCLE = 10;
 })
 export class SosBreathe {
   protected readonly flow = inject(SosFlow);
-  private readonly prompt = inject(SpokenPrompt);
   readonly leave = output<void>();
 
   protected readonly elapsed = signal(0);
@@ -48,12 +45,6 @@ export class SosBreathe {
       if (this.elapsed() + 1 >= TOTAL_SECONDS) this.flow.finishBreathing();
       else this.elapsed.update((s) => s + 1);
     }, 1000);
-    inject(DestroyRef).onDestroy(() => {
-      clearInterval(timer);
-      this.prompt.stop();
-    });
-    effect(() => {
-      void this.prompt.speak(this.inhaling() ? 'sos.inhale' : 'sos.exhale');
-    });
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 }
