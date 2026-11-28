@@ -65,17 +65,15 @@ function seed(tx: Transaction, library: readonly LibraryEntry[]): void {
   const child: Child = { id: newId(), nickname: '', ageBand: null, calmColor: null, ...stamps };
 
   void tx.table<Child>('child').add(child);
-  void tx
-    .table<Playlist>('playlist')
-    .bulkAdd(
-      PLAYLIST_KINDS.map((kind) => ({
-        id: newId(),
-        childId: child.id,
-        kind,
-        trackIds: [],
-        ...stamps,
-      })),
-    );
+  void tx.table<Playlist>('playlist').bulkAdd(
+    PLAYLIST_KINDS.map((kind) => ({
+      id: newId(),
+      childId: child.id,
+      kind,
+      trackIds: [],
+      ...stamps,
+    })),
+  );
   void tx.table<Track>('track').bulkAdd(
     library.map(({ id, title, bpm, energy, durationSec }) => ({
       id,
