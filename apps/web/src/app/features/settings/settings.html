@@ -71,6 +71,14 @@
   </section>
 
   <section [attr.aria-label]="'settings.contentSection' | transloco">
+    <a class="row" routerLink="/sos" [queryParams]="{ ensayo: 1 }">
+      <span class="row-icon"><calm-icon name="sos" /></span>
+      <span class="text">
+        <b>{{ 'settings.rehearse' | transloco }}</b>
+        <span>{{ 'settings.rehearseHint' | transloco }}</span>
+      </span>
+      <calm-icon class="chevron" name="chevron" />
+    </a>
     <a class="row" routerLink="/musica">
       <span class="row-icon"><calm-icon name="music" /></span>
       <span class="text">

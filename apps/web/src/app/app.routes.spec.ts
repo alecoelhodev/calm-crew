@@ -31,10 +31,25 @@ describe('app routes', () => {
     },
   );
 
-  it('opens the SOS safety step at /sos', async () => {
+  it('opens SOS on breathing; Saltar shows the safety step with 911 and 988', async () => {
     const harness = await RouterTestingHarness.create('/sos');
-    expect(harness.routeNativeElement?.textContent).toContain('Primero, a un lugar seguro');
-    expect(harness.routeNativeElement?.querySelector('a[href="tel:911"]')).not.toBeNull();
+    const page = () => harness.routeNativeElement as HTMLElement;
+    expect(page().textContent).toContain('Primero tú');
+
+    const skip = [...page().querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Saltar'),
+    );
+    skip?.click();
+    harness.detectChanges();
+    expect(page().textContent).toContain('Primero, a un lugar seguro');
+    expect(page().querySelector('a[href="tel:911"]')).not.toBeNull();
+    expect(page().querySelector('a[href="tel:988"]')).not.toBeNull();
+    expect(page().querySelector('a[href="sms:988"]')).not.toBeNull();
+  });
+
+  it('shows the rehearsal banner and the same safety step in rehearsal', async () => {
+    const harness = await RouterTestingHarness.create('/sos?ensayo=1');
+    expect(harness.routeNativeElement?.textContent).toContain('Ensayo');
   });
 
   it('home shows the large SOS card and the rumble button', async () => {

@@ -7,6 +7,11 @@ import { Repositories } from '../db/repositories';
 export interface QueueOptions {
   /** Called after the last track ends (not on `stop`). */
   onEnd?: () => void;
+  /**
+   * Awaited after a track ends and before the next one starts (not on a manual `next`),
+   * for spoken lines between tracks. It must settle on its own; the queue waits for it.
+   */
+  beforeNext?: () => Promise<void>;
 }
 
 /**
@@ -22,6 +27,7 @@ export class AudioService {
   private queue: string[] = [];
   private index = -1;
   private onEnd?: () => void;
+  private beforeNext?: () => Promise<void>;
   private objectUrl: string | null = null;
   private unlocked = false;
   /** Bumped by playQueue and stop, so a track still loading for an older queue doesn't start. */
@@ -33,7 +39,7 @@ export class AudioService {
   readonly position = signal(0);
 
   constructor() {
-    this.audio.addEventListener('ended', () => void this.advance());
+    this.audio.addEventListener('ended', () => void this.advance(true));
     this.audio.addEventListener('timeupdate', () => this.position.set(this.audio.currentTime));
     this.audio.addEventListener('play', () => this.playing.set(true));
     this.audio.addEventListener('pause', () => this.playing.set(false));
@@ -44,10 +50,11 @@ export class AudioService {
 
   /** Call straight from a tap handler (before any other await) so iOS allows playback. */
   async playQueue(trackIds: readonly string[], options: QueueOptions = {}): Promise<void> {
-    this.unlock();
+    this.prime();
     this.run++;
     this.queue = [...trackIds];
     this.onEnd = options.onEnd;
+    this.beforeNext = options.beforeNext;
     this.index = -1;
     await this.advance();
   }
@@ -57,7 +64,7 @@ export class AudioService {
   }
 
   async resume(): Promise<void> {
-    this.unlock();
+    this.prime();
     await this.audio.play();
   }
 
@@ -71,14 +78,19 @@ export class AudioService {
     this.queue = [];
     this.index = -1;
     this.onEnd = undefined;
+    this.beforeNext = undefined;
     this.setSource(null);
     this.current.set(null);
     this.position.set(0);
   }
 
   /** Moves to the next playable track; skips ones whose file is gone. */
-  private async advance(): Promise<void> {
+  private async advance(afterEnded = false): Promise<void> {
     const run = this.run;
+    if (afterEnded && this.beforeNext && this.index + 1 < this.queue.length) {
+      await this.beforeNext();
+      if (run !== this.run) return;
+    }
     while (++this.index < this.queue.length) {
       const track = await this.repos.track.get(this.queue[this.index]);
       const src = track && !track.deletedAt ? await this.sourceFor(track) : null;
@@ -127,8 +139,9 @@ export class AudioService {
    * iOS only plays audio when play() runs inside the tap itself, but a track loads from
    * IndexedDB first. Playing a silent clip synchronously in the tap unlocks this element,
    * and later play() calls on it (next tracks too, even with the screen locked) are allowed.
+   * `playQueue` and `resume` call it; call it yourself in a tap that awaits before `playQueue`.
    */
-  private unlock(): void {
+  prime(): void {
     if (this.unlocked) return;
     this.unlocked = true;
     this.setSource(URL.createObjectURL(silentWav()));

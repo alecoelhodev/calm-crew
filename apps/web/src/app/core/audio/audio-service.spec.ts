@@ -131,8 +131,46 @@ describe('AudioService', () => {
 
   it('starts playing inside the tap, before loading the track, so iOS allows it', () => {
     const service = TestBed.inject(AudioService);
-    void service.playQueue(['a']);
+    const playing = service.playQueue(['a']);
     expect(FakeAudio.last.play).toHaveBeenCalledOnce();
     expect(FakeAudio.last.src).toBe('blob:track-1');
+    return playing;
+  });
+
+  it('awaits beforeNext between tracks, but not before the first or after the last', async () => {
+    const service = TestBed.inject(AudioService);
+    const order: string[] = [];
+    let release!: () => void;
+    const beforeNext = vi.fn(() => {
+      order.push('interlude');
+      return new Promise<void>((r) => (release = r));
+    });
+    await service.playQueue(['a', 'b'], { beforeNext, onEnd: () => order.push('end') });
+    expect(beforeNext).not.toHaveBeenCalled();
+
+    FakeAudio.last.end();
+    await flush();
+    expect(service.current()?.title).toBe('Uno');
+    release();
+    await flush();
+    expect(service.current()?.title).toBe('Dos');
+
+    FakeAudio.last.end();
+    await flush();
+    expect(order).toEqual(['interlude', 'end']);
+  });
+
+  it('does not start the next track if stopped during the interlude', async () => {
+    const service = TestBed.inject(AudioService);
+    let release!: () => void;
+    await service.playQueue(['a', 'b'], {
+      beforeNext: () => new Promise<void>((r) => (release = r)),
+    });
+    FakeAudio.last.end();
+    await flush();
+    service.stop();
+    release();
+    await flush();
+    expect(service.current()).toBeNull();
   });
 });

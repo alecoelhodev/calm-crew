@@ -7,8 +7,8 @@ Content is as much work as code. Everything is written and recorded in Spanish, 
 | Your audio files + voice recordings for the 3 playlists | at least 3 per playlist | R1-07 | You | — | todo |
 | Calm-library tracks tagged with BPM and energy | 30: 10 energy-out (110–130 BPM), 10 steady (80–100), 10 calm-down (55–75) | R1-07 (a few), pilot (all) | Royalty-free library with a written license for app use and offline caching, or commissioned | License on file | todo |
 | Parent breathing guide | 1 track, 60 s, breathe in 4 / out 6 | R1-09 | Recorded by you | Clinician | todo |
-| SOS scripts, ages 5–7 | 2–3 lines per step | R1-09 | Written from PCIT and emotion-coaching principles | Clinician | todo |
-| Preset SOS picture choices | 4 | R1-09 | Original art | No copyrighted characters | todo |
+| SOS scripts, ages 5–7 | 2–3 lines per step | R1-09 | Written from PCIT and emotion-coaching principles | Clinician | **draft** in `es.json` (`sos.scripts`, `sos.choices`): 5 lines + 4 choice prompts, not yet reviewed |
+| Preset SOS picture choices | 4 | R1-09 | Original art | No copyrighted characters | done: `public/pictures/presets/*.svg` from the SosMusica board |
 | Child UI audio prompts | about 25 | R1-04 onward | Your voice; device text-to-speech as fallback | — | todo |
 | Get-ready templates | 4: almuerzo, baño, salir de casa, hora de dormir | R2-01 | Written in Spanish, story cards in your voice | Clinician | todo |
 | Calm coloring pages (SVG with named fill regions, plus PDF) | 10 | R2-04 | Original art | No copyrighted characters | todo |

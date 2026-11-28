@@ -72,4 +72,20 @@ describe('CalmDb seeding', () => {
     expect((await updated.track.get('lib-drums'))?.title).toBe('Renamed by the parent');
     updated.close();
   });
+
+  it('adds the four preset SOS pictures once', async () => {
+    const db = new CalmDb(name, []);
+    await db.open();
+    db.close();
+    const again = new CalmDb(name, []);
+    await again.open();
+    const presets = await again.picture.where('kind').equals('preset').toArray();
+    expect(presets.map((p) => p.fileKey).sort()).toEqual([
+      'pictures/presets/abrazo.svg',
+      'pictures/presets/agua.svg',
+      'pictures/presets/colorear.svg',
+      'pictures/presets/rincon.svg',
+    ]);
+    again.close();
+  });
 });

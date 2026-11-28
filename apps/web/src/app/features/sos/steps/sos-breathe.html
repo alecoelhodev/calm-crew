@@ -1,0 +1,24 @@
+<calm-sos-header [step]="1" lead="close" (pressed)="leave.emit()" />
+
+<h1>{{ 'sos.breatheTitle' | transloco }}</h1>
+<p class="sub">{{ 'sos.breatheText' | transloco }}</p>
+
+<div class="stage" aria-hidden="true">
+  <div class="ring outer" [class.in]="inhaling()">
+    <div class="ring middle">
+      <div class="core">
+        <span class="word">{{
+          (inhaling() ? 'sos.inhaleWord' : 'sos.exhaleWord') | transloco
+        }}</span>
+        <span class="count">{{ count() }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="left" aria-live="off">{{ 'sos.breatheLeft' | transloco: { left: left() } }}</p>
+
+<button type="button" class="main" (click)="flow.skipBreathing()">
+  {{ 'sos.skip' | transloco }}
+  <calm-icon name="forward" />
+</button>

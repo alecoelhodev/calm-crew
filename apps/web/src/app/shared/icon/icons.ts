@@ -29,6 +29,7 @@ export const ICONS = {
   plus: 'M12 5v14M5 12h14',
   pause: 'M8 5v14M16 5v14',
   check: 'M5 12l5 5 9-10',
+  skip: 'M6 5l9 7-9 7zM18 5v14',
   drag: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
   tap: 'M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v8M16 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-3a2 2 0 0 1 3-2l1 1',
   erase: 'M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6',

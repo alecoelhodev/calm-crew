@@ -1,0 +1,6 @@
+[
+  { "id": "preset-agua", "file": "agua.svg", "label": "Agua" },
+  { "id": "preset-abrazo", "file": "abrazo.svg", "label": "Abrazo" },
+  { "id": "preset-rincon", "file": "rincon.svg", "label": "Rincón tranquilo" },
+  { "id": "preset-colorear", "file": "colorear.svg", "label": "Colorear" }
+]

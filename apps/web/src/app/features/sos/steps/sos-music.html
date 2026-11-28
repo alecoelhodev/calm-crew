@@ -1,0 +1,87 @@
+<header>
+  <span class="badge">{{ 'sos.badge' | transloco: { time: elapsed() } }}</span>
+  <button
+    type="button"
+    class="close"
+    [attr.aria-label]="'sosPage.close' | transloco"
+    (click)="done.emit()"
+  >
+    <calm-icon name="close" />
+  </button>
+</header>
+
+<section class="playing" [attr.aria-label]="'sos.nowPlaying' | transloco">
+  @if (audio.current(); as track) {
+    <div class="row">
+      <div class="what">
+        <span class="title">{{ track.title }}</span>
+        <span class="sub">
+          {{ 'music.bpm' | transloco: { bpm: track.bpm } }} ·
+          {{ (flow.inCalmPart() ? 'sos.calming' : 'sos.slowing') | transloco }}
+        </span>
+      </div>
+      <button
+        type="button"
+        class="ctl"
+        [attr.aria-label]="(audio.playing() ? 'sos.pause' : 'sos.play') | transloco"
+        (click)="togglePlay()"
+      >
+        <calm-icon [name]="audio.playing() ? 'pause' : 'play'" />
+      </button>
+      <button
+        type="button"
+        class="ctl"
+        [attr.aria-label]="'sos.next' | transloco"
+        (click)="audio.next()"
+      >
+        <calm-icon name="skip" />
+      </button>
+    </div>
+    <div
+      class="bars"
+      role="img"
+      [attr.aria-label]="'sos.sequence' | transloco: { bpms: barsLabel() }"
+    >
+      @for (bar of bars(); track bar.track.id) {
+        <span class="bar" [class]="bar.state">
+          <i [style.height.px]="bar.height"></i>{{ bar.track.bpm }}
+        </span>
+      }
+    </div>
+  } @else if (flow.started() && !flow.sequence().length) {
+    <p class="empty">{{ 'sos.noTracks' | transloco }}</p>
+  } @else {
+    <p class="empty">{{ 'sos.starting' | transloco }}</p>
+  }
+</section>
+
+<section class="say" [attr.aria-label]="'sos.whatToSay' | transloco">
+  <button
+    type="button"
+    class="speak"
+    [attr.aria-label]="'sos.hearLine' | transloco"
+    (click)="replayScript()"
+  >
+    <calm-icon name="volume" />
+  </button>
+  <p>{{ 'sos.scripts.' + flow.script() | transloco }}</p>
+</section>
+
+<section class="choose" [attr.aria-label]="'sos.choicesLabel' | transloco">
+  <p>{{ 'sos.showHer' | transloco }}</p>
+  <div class="cards">
+    @for (picture of flow.choices(); track picture.id) {
+      <button
+        type="button"
+        class="card"
+        [class]="picture.id"
+        [attr.aria-label]="picture.label"
+        (click)="choose(picture)"
+      >
+        <img [src]="'/' + picture.fileKey" alt="" />
+      </button>
+    }
+  </div>
+</section>
+
+<button type="button" class="calm" (click)="done.emit()">{{ 'sos.calmNow' | transloco }}</button>
