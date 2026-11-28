@@ -117,5 +117,76 @@
     "hint": "Luego lo escribes otra vez para confirmar.",
     "confirmHint": "Escríbelo otra vez.",
     "mismatch": "No coinciden. Empieza otra vez."
+  },
+  "music": {
+    "title": "Música",
+    "lists": "Listas",
+    "kind": {
+      "energy_out": "Energía",
+      "steady": "Tranquilo",
+      "calm": "Calma"
+    },
+    "about": {
+      "energy_out": "Para soltar energía · 110–130 BPM",
+      "steady": "Para colorear, comer y las transiciones · 80–100 BPM",
+      "calm": "Para bajar el ritmo y descansar · 55–75 BPM"
+    },
+    "count": "{{ count }} canciones, todas sin conexión",
+    "empty": "Aún no hay canciones en esta lista. Añade 3 o más.",
+    "play": "Reproducir {{ title }}",
+    "pause": "Pausar {{ title }}",
+    "source": {
+      "library": "Biblioteca",
+      "upload": "Archivo",
+      "recording": "Grabación"
+    },
+    "bpm": "{{ bpm }} BPM",
+    "energyOf": "Energía {{ value }} de 5",
+    "moveOrRemove": "Mover o quitar {{ title }}",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "remove": "Quitar de la lista",
+    "record": "Grabar",
+    "add": "Añadir canción"
+  },
+  "addTrack": {
+    "title": "Añadir canción",
+    "origin": "Origen",
+    "origins": {
+      "archivo": "Archivo",
+      "grabar": "Grabar",
+      "biblioteca": "Biblioteca"
+    },
+    "chooseFile": "Elegir archivo de audio",
+    "fileHint": "MP3, M4A, WAV u OGG · hasta 30 MB",
+    "errors": {
+      "notAudio": "Ese archivo no es audio. Elige un MP3, M4A, WAV u OGG.",
+      "tooBig": "El archivo pesa más de 30 MB."
+    },
+    "preview": "Escuchar",
+    "size": "{{ mb }} MB",
+    "change": "Cambiar",
+    "trackTitle": "Título",
+    "bpm": "Ritmo (BPM)",
+    "bpmHint": "De 40 a 220",
+    "tap": "Toca el ritmo",
+    "tapHint": "Toca al compás {{ count }} veces más.",
+    "tapDone": "Medido: {{ bpm }} BPM. Sigue tocando para afinar.",
+    "energy": "Energía",
+    "energyHint": "1 = muy calmada · 5 = para soltar energía",
+    "list": "Añadir a la lista",
+    "save": "Guardar canción",
+    "recordIntro": "Canta o cuenta algo cerca del teléfono. Tu voz se queda en este dispositivo.",
+    "micDenied": "No hay acceso al micrófono. Actívalo en los ajustes del teléfono.",
+    "start": "Empezar a grabar",
+    "stop": "Detener grabación",
+    "maxLength": "Máximo 5 minutos",
+    "again": "Otra vez",
+    "continue": "Continuar",
+    "libraryIntro": "Canciones de CalmCrew, ya etiquetadas. Se añaden a {{ list }}.",
+    "libraryEmpty": "La biblioteca está vacía.",
+    "listen": "Escuchar {{ title }}",
+    "addTitle": "Añadir {{ title }}",
+    "inList": "Ya está en la lista"
   }
 }

@@ -92,6 +92,7 @@ Method `play()`: the hop (−22 px with a small tilt, 650 ms), two wing flaps, t
 | --- | --- | --- |
 | `Main` | Parent home (Prepárate) | R1-04 |
 | `Musica` | Playlists | R1-07 |
+| `MusicaAnadir`, `MusicaGrabar`, `MusicaBiblioteca` | Add a track: file + tags, record, library (added 2026-11-28, **pending approval**) | R1-07 |
 | `TemporizadorCancion` | Song-timer setup | R1-10 |
 | `Preparate` | Get-ready templates and step editor | R2-01, R2-02 |
 | `PlanEspera` | Waiting-day plan | R3-01 |

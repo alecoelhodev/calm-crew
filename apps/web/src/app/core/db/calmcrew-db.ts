@@ -17,6 +17,8 @@ import libraryManifest from '../../../content/library-manifest.json';
 /** One entry of `src/content/library-manifest.json`. Ids are fixed so every device shares them. */
 export interface LibraryEntry {
   id: string;
+  /** File name under `public/audio/library/`. */
+  file: string;
   title: string;
   bpm: number;
   energy: Energy;
@@ -55,11 +57,13 @@ export class CalmDb extends Dexie {
       settings: 'id',
     });
     // Dexie fires populate once, inside the transaction that creates the database, so a reload or a second tab can't seed twice.
-    this.on('populate', (tx) => seed(tx, library));
+    this.on('populate', (tx) => seed(tx));
+    // Runs on every open, so tracks added to the manifest in an app update reach existing installs.
+    this.on('ready', () => addMissingLibraryTracks(this, library));
   }
 }
 
-function seed(tx: Transaction, library: readonly LibraryEntry[]): void {
+function seed(tx: Transaction): void {
   const now = new Date().toISOString();
   const stamps: Omit<BaseEntity, 'id'> = { createdAt: now, updatedAt: now, deletedAt: null };
   const child: Child = { id: newId(), nickname: '', ageBand: null, calmColor: null, ...stamps };
@@ -74,18 +78,6 @@ function seed(tx: Transaction, library: readonly LibraryEntry[]): void {
       ...stamps,
     })),
   );
-  void tx.table<Track>('track').bulkAdd(
-    library.map(({ id, title, bpm, energy, durationSec }) => ({
-      id,
-      title,
-      bpm,
-      energy,
-      durationSec,
-      source: 'library' as const,
-      fileKey: `audio/library/${id}.mp3`,
-      ...stamps,
-    })),
-  );
   // Asks Safari/Chrome not to evict the data under storage pressure; the browser may say no, which is fine.
   void navigator.storage?.persist?.();
 }
@@ -95,4 +87,27 @@ export function provideDb(): EnvironmentProviders {
   return provideAppInitializer(() => {
     void inject(CalmDb).open();
   });
+}
+
+async function addMissingLibraryTracks(
+  db: CalmDb,
+  library: readonly LibraryEntry[],
+): Promise<void> {
+  const existing = new Set(await db.track.where('source').equals('library').primaryKeys());
+  const now = new Date().toISOString();
+  const missing: Track[] = library
+    .filter(({ id }) => !existing.has(id))
+    .map(({ id, file, title, bpm, energy, durationSec }) => ({
+      id,
+      title,
+      bpm,
+      energy,
+      durationSec,
+      source: 'library',
+      fileKey: `audio/library/${file}`,
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    }));
+  if (missing.length) await db.track.bulkPut(missing);
 }

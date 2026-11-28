@@ -1,0 +1,132 @@
+<calm-sub-header [title]="'addTrack.title' | transloco" [backLink]="back" />
+
+<main [class]="kind()">
+  <div class="segments" role="group" [attr.aria-label]="'addTrack.origin' | transloco">
+    @for (o of origins; track o) {
+      <button type="button" [attr.aria-pressed]="o === origin()" (click)="setOrigin(o)">
+        {{ 'addTrack.origins.' + o | transloco }}
+      </button>
+    }
+  </div>
+
+  @switch (origin()) {
+    @case ('biblioteca') {
+      <calm-library-picker [kind]="kind()" />
+    }
+    @case ('grabar') {
+      @if (!picked()) {
+        <calm-recorder (recorded)="useRecording($event)" />
+      }
+    }
+    @default {
+      @if (!picked()) {
+        <label class="pick">
+          <input type="file" accept="audio/*" (change)="pickFile($any($event.target))" />
+          <calm-icon name="download" [size]="28" />
+          <b>{{ 'addTrack.chooseFile' | transloco }}</b>
+          <span>{{ 'addTrack.fileHint' | transloco }}</span>
+        </label>
+        @if (error(); as e) {
+          <p class="error" role="alert">{{ 'addTrack.errors.' + e | transloco }}</p>
+        }
+      }
+    }
+  }
+
+  @if (picked(); as p) {
+    <div class="file">
+      <button
+        type="button"
+        class="play"
+        [attr.aria-label]="'addTrack.preview' | transloco"
+        (click)="togglePreview()"
+      >
+        <calm-icon name="play" />
+      </button>
+      <span class="text">
+        <b>{{ p.name || ('music.source.recording' | transloco) }}</b>
+        <span
+          >{{ time(p.seconds) }} ·
+          {{ 'addTrack.size' | transloco: { mb: megabytes(p.blob.size) } }}</span
+        >
+      </span>
+      <button type="button" class="change" (click)="setOrigin(origin())">
+        {{ 'addTrack.change' | transloco }}
+      </button>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'addTrack.trackTitle' | transloco }}</mat-label>
+      <input
+        matInput
+        maxlength="80"
+        [value]="title()"
+        (input)="title.set($any($event.target).value)"
+      />
+    </mat-form-field>
+
+    <div class="bpm">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'addTrack.bpm' | transloco }}</mat-label>
+        <input
+          matInput
+          type="number"
+          inputmode="numeric"
+          min="40"
+          max="220"
+          [value]="bpm() ?? ''"
+          (input)="setBpm($any($event.target).value)"
+        />
+        <mat-hint>{{ 'addTrack.bpmHint' | transloco }}</mat-hint>
+      </mat-form-field>
+      <button type="button" class="tap" (click)="tap()">
+        <calm-icon name="tap" />
+        {{ 'addTrack.tap' | transloco }}
+      </button>
+    </div>
+    <p class="hint" aria-live="polite">
+      @if (tapsLeft() > 0) {
+        {{ 'addTrack.tapHint' | transloco: { count: tapsLeft() } }}
+      } @else {
+        {{ 'addTrack.tapDone' | transloco: { bpm: bpm() } }}
+      }
+    </p>
+
+    <div class="group" role="group" aria-labelledby="energy-label">
+      <span class="label" id="energy-label">{{ 'addTrack.energy' | transloco }}</span>
+      <div class="levels">
+        @for (level of levels; track level) {
+          <button
+            type="button"
+            [attr.aria-pressed]="level === energy()"
+            (click)="energy.set(level)"
+          >
+            {{ level }}
+          </button>
+        }
+      </div>
+      <span class="hint">{{ 'addTrack.energyHint' | transloco }}</span>
+    </div>
+
+    <div class="group" role="group" aria-labelledby="list-label">
+      <span class="label" id="list-label">{{ 'addTrack.list' | transloco }}</span>
+      <div class="chips">
+        @for (k of kinds; track k) {
+          <button
+            type="button"
+            class="chip"
+            [class]="k"
+            [attr.aria-pressed]="k === kind()"
+            (click)="kind.set(k)"
+          >
+            <span class="swatch"></span>{{ 'music.kind.' + k | transloco }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="save" [disabled]="!valid() || saving()" (click)="save()">
+      {{ 'addTrack.save' | transloco }}
+    </button>
+  }
+</main>
