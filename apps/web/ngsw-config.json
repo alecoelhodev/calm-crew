@@ -23,7 +23,12 @@
       "installMode": "prefetch",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/audio/prompts/**", "/pictures/presets/**"]
+        "files": [
+          "/audio/prompts/**",
+          "/audio/chime.wav",
+          "/pictures/presets/**",
+          "/pictures/steps/**"
+        ]
       }
     },
     {

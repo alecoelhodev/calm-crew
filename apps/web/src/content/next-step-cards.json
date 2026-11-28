@@ -1,0 +1,7 @@
+[
+  { "id": "step-zapatos", "file": "zapatos.svg", "label": "Zapatos" },
+  { "id": "step-comer", "file": "comer.svg", "label": "Comer" },
+  { "id": "step-bano", "file": "bano.svg", "label": "Baño" },
+  { "id": "step-dormir", "file": "dormir.svg", "label": "Dormir" },
+  { "id": "step-salir", "file": "salir.svg", "label": "Salir" }
+]

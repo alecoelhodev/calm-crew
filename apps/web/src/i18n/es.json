@@ -239,5 +239,56 @@
       "colorear": "¿Quieres colorear?"
     },
     "calmNow": "Ya estamos en calma"
+  },
+  "timer": {
+    "title": "Temporizador de canción",
+    "lengthTitle": "1 · ¿Cuánto dura?",
+    "lengths": {
+      "one": "Una canción",
+      "180": "~3 min",
+      "300": "~5 min"
+    },
+    "change": "Cambiar",
+    "songs": "Canciones",
+    "noSongs": "Todavía no hay canciones.",
+    "noSteady": "Para elegir por minutos, añade canciones a Tranquilo.",
+    "addSongs": "Añadir canciones",
+    "nextTitle": "2 · ¿Qué sigue después?",
+    "recordCard": "Grabar mi voz",
+    "recordIntro": "Di lo que sigue con tu voz, por ejemplo: «¡Ahora, los zapatos!». Se queda en este dispositivo.",
+    "previewLabel": "Al terminar escuchará",
+    "listen": "Escuchar el aviso",
+    "yourVoice": "Tu voz para «{{card}}»",
+    "removeVoice": "Usar la voz del teléfono",
+    "start": "Empezar y pasarle el teléfono",
+    "progress": "La canción va por el {{percent}} %",
+    "after": "Después: {{card}}",
+    "cards": {
+      "step-zapatos": {
+        "label": "Zapatos",
+        "line": "Cuando termine la canción, nos ponemos los zapatos.",
+        "now": "¡Ahora, los zapatos!"
+      },
+      "step-comer": {
+        "label": "Comer",
+        "line": "Cuando termine la canción, vamos a comer.",
+        "now": "¡Ahora, a comer!"
+      },
+      "step-bano": {
+        "label": "Baño",
+        "line": "Cuando termine la canción, vamos al baño.",
+        "now": "¡Ahora, al baño!"
+      },
+      "step-dormir": {
+        "label": "Dormir",
+        "line": "Cuando termine la canción, nos vamos a dormir.",
+        "now": "¡Ahora, a dormir!"
+      },
+      "step-salir": {
+        "label": "Salir",
+        "line": "Cuando termine la canción, salimos de casa.",
+        "now": "¡Ahora, salimos!"
+      }
+    }
   }
 }

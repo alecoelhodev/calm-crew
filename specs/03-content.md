@@ -9,6 +9,8 @@ Content is as much work as code. Everything is written and recorded in Spanish, 
 | Parent breathing guide | 1 track, 60 s, breathe in 4 / out 6 | R1-09 | Recorded by you | Clinician | todo |
 | SOS scripts, ages 5–7 | 2–3 lines per step | R1-09 | Written from PCIT and emotion-coaching principles | Clinician | **draft** in `es.json` (`sos.scripts`, `sos.choices`): 5 lines + 4 choice prompts, not yet reviewed |
 | Preset SOS picture choices | 4 | R1-09 | Original art | No copyrighted characters | done: `public/pictures/presets/*.svg` from the SosMusica board |
+| Song-timer next-step cards | 5: zapatos, comer, baño, dormir, salir | R1-10 | Original art; spoken lines in `es.json` (`timer.cards`) | No copyrighted characters | **draft**: `public/pictures/steps/*.svg`, lines not yet recorded |
+| Song-timer chime | 1, about 1.5 s, soft | R1-10 | Generated (CC0) by `scripts/make-chime.py` | — | done (placeholder) |
 | Child UI audio prompts | about 25 | R1-04 onward | Your voice; device text-to-speech as fallback | — | todo |
 | Get-ready templates | 4: almuerzo, baño, salir de casa, hora de dormir | R2-01 | Written in Spanish, story cards in your voice | Clinician | todo |
 | Calm coloring pages (SVG with named fill regions, plus PDF) | 10 | R2-04 | Original art | No copyrighted characters | todo |

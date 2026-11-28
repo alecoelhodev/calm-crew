@@ -27,7 +27,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { SubHeader } from '../../../shared/sub-header/sub-header';
 import { DEFAULT_ENERGY, KIND_ORDER, kindFromParam, LIST_PARAM } from '../playlist-kind';
 import { LibraryPicker } from './library-picker';
-import { Recorder, Recording } from './recorder';
+import { Recorder, Recording } from '../../../shared/recorder/recorder';
 
 type Origin = 'archivo' | 'grabar' | 'biblioteca';
 const ORIGINS: readonly Origin[] = ['archivo', 'grabar', 'biblioteca'];

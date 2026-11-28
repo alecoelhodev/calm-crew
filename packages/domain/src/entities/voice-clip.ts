@@ -1,6 +1,7 @@
 import { BaseEntity } from './base-entity';
 
-export type VoiceClipPurpose = 'play' | 'check_in' | 'calm_card' | 'reconnect' | 'rehearsal';
+export type VoiceClipPurpose =
+  'play' | 'check_in' | 'calm_card' | 'reconnect' | 'rehearsal' | 'label';
 export type VoiceEffect = 'robot' | 'tiny' | 'giant' | 'none';
 
 export interface VoiceClip extends BaseEntity {

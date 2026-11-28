@@ -4,11 +4,12 @@ import {
   computed,
   DestroyRef,
   inject,
+  input,
   output,
   signal,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Icon } from '../../../shared/icon/icon';
+import { Icon } from '../icon/icon';
 
 export interface Recording {
   blob: Blob;
@@ -27,6 +28,8 @@ const BARS = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Recorder {
+  /** i18n key of the line above the microphone. */
+  readonly intro = input('addTrack.recordIntro');
   readonly recorded = output<Recording>();
 
   protected readonly state = signal<'idle' | 'recording' | 'done' | 'denied'>('idle');

@@ -88,4 +88,18 @@ describe('CalmDb seeding', () => {
     ]);
     again.close();
   });
+
+  it('adds the five song-timer cards as schedule pictures', async () => {
+    const db = new CalmDb(name, []);
+    await db.open();
+    const steps = await db.picture.where('kind').equals('schedule').toArray();
+    expect(steps.map((p) => p.fileKey).sort()).toEqual([
+      'pictures/steps/bano.svg',
+      'pictures/steps/comer.svg',
+      'pictures/steps/dormir.svg',
+      'pictures/steps/salir.svg',
+      'pictures/steps/zapatos.svg',
+    ]);
+    db.close();
+  });
 });

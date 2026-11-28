@@ -84,6 +84,23 @@ export class AudioService {
     this.position.set(0);
   }
 
+  /**
+   * Plays one clip (a chime, a recorded label) on this unlocked element, so it is heard with
+   * the screen locked too. Stops any queue; resolves when the clip ends or is stopped.
+   */
+  async playClip(blob: Blob): Promise<void> {
+    this.stop();
+    this.setSource(URL.createObjectURL(blob));
+    await new Promise<void>((resolve) => {
+      // `pause` also fires when the clip ends, and when `stop` interrupts it.
+      this.audio.addEventListener('pause', () => resolve(), { once: true });
+      this.audio.play().catch((error: unknown) => {
+        console.error('Clip did not play.', error);
+        resolve();
+      });
+    });
+  }
+
   /** Moves to the next playable track; skips ones whose file is gone. */
   private async advance(afterEnded = false): Promise<void> {
     const run = this.run;

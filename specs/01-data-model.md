@@ -21,9 +21,9 @@ Blobs (audio, images, drawings) are stored in a separate `blobs` table keyed by 
 | `child` | nickname, ageBand, calmColor | R1 | One child in the MVP. No full name, birthdate or photo of the child. |
 | `track` | title, bpm, energy (1–5), source (`library` \| `recording` \| `upload`), fileKey, durationSec | R1 | Library tracks ship in assets; their `id`s are fixed in a manifest |
 | `playlist` | childId, kind (`energy_out` \| `steady` \| `calm`), trackIds[] | R1 | Exactly three per child |
-| `voiceClip` | childId, purpose (`play` \| `check_in` \| `calm_card` \| `reconnect` \| `rehearsal`), fileKey, effect (`robot` \| `tiny` \| `giant` \| `none`) | R1 | Stays on the device until R5 sync is turned on |
+| `voiceClip` | childId, purpose (`play` \| `check_in` \| `calm_card` \| `reconnect` \| `rehearsal` \| `label`), fileKey, effect (`robot` \| `tiny` \| `giant` \| `none`) | R1 | Stays on the device until R5 sync is turned on |
 | `settings` | pinHash, pinSalt, pinFailedCount, pinLockouts, pinLockedUntil, childMode, childVolumeCap (20–100 %), language | R1 | Single record, device only. Never synced. |
-| `picture` | kind (`schedule` \| `calm_card` \| `drawing` \| `coloring` \| `preset`), fileKey, label, voiceClipId? | R1 | Preset SOS choices in R1; calm cards replace them in R2 |
+| `picture` | kind (`schedule` \| `calm_card` \| `drawing` \| `coloring` \| `preset`), fileKey, label, voiceClipId? | R1 | Preset SOS choices and next-step cards (`schedule`) in R1; a recorded `voiceClipId` replaces the spoken label |
 | `checkIn` | childId, at, color, snippet (`slow` \| `steady` \| `buzzy`), trackId, voiceClipId? | R2 | Feeds the mood calendar |
 | `coloringProgress` | childId, pageId, fills { regionId: color } | R2 | Saves partly finished pages |
 | `prepPlan` | childId, kind (`get_ready` \| `waiting_day`), moment, templateId, eventAt?, revealAt?, steps[] | R2 | Steps: `story_card`, `breathing_song`, `choice`, `voice_rehearsal`, `coloring`, `plan_b`, `rules`, `song_timer` |

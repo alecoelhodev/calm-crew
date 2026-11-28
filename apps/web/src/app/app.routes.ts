@@ -22,6 +22,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/child/child-home').then((m) => m.ChildHome),
   },
   {
+    path: 'nino/temporizador',
+    canActivate: [childOnlyGuard],
+    loadComponent: () => import('./features/child/child-timer').then((m) => m.ChildTimer),
+  },
+  {
     path: 'nino/salir',
     canActivate: [childOnlyGuard],
     loadComponent: () => import('./features/child/child-exit').then((m) => m.ChildExit),
@@ -35,6 +40,11 @@ export const routes: Routes = [
     path: 'musica/anadir',
     canActivate: [parentOnlyGuard],
     loadComponent: () => import('./features/music/add-track/add-track').then((m) => m.AddTrack),
+  },
+  {
+    path: 'temporizador',
+    canActivate: [parentOnlyGuard],
+    loadComponent: () => import('./features/timer/song-timer-setup').then((m) => m.SongTimerSetup),
   },
   {
     path: 'pin',

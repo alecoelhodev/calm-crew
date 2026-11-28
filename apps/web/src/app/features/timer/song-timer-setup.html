@@ -1,0 +1,132 @@
+<calm-sub-header [title]="'timer.title' | transloco" />
+
+<main>
+  <section aria-labelledby="length-h">
+    <h2 id="length-h">{{ 'timer.lengthTitle' | transloco }}</h2>
+    <div class="segments" role="radiogroup" [attr.aria-labelledby]="'length-h'">
+      @for (option of lengths; track option) {
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="option === length()"
+          (click)="setLength(option)"
+        >
+          {{ 'timer.lengths.' + option | transloco }}
+        </button>
+      }
+    </div>
+
+    @if (choices(); as all) {
+      @if (choice(); as chosen) {
+        <div class="song" [class]="chosen.kind">
+          <span class="song-icon"><calm-icon name="music" /></span>
+          <span class="song-text">
+            <b>{{ chosen.track.title }}</b>
+            <span>
+              {{ 'music.kind.' + chosen.kind | transloco }} · {{ time(chosen.track.durationSec) }}
+            </span>
+          </span>
+          <button type="button" class="link" [attr.aria-expanded]="picking()" (click)="change()">
+            {{ 'timer.change' | transloco }}
+          </button>
+        </div>
+        @if (picking()) {
+          <ul class="songs" [attr.aria-label]="'timer.songs' | transloco">
+            @for (c of all; track c.track.id) {
+              <li>
+                <button
+                  type="button"
+                  [class]="c.kind"
+                  [attr.aria-pressed]="c.track.id === chosen.track.id"
+                  (click)="pick(c.track)"
+                >
+                  <span class="swatch" aria-hidden="true"></span>
+                  <b>{{ c.track.title }}</b>
+                  <span>{{ time(c.track.durationSec) }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      } @else {
+        <p class="empty">
+          {{ (all.length ? 'timer.noSteady' : 'timer.noSongs') | transloco }}
+          <a routerLink="/musica" [queryParams]="{ lista: 'tranquilo' }">
+            {{ 'timer.addSongs' | transloco }}
+          </a>
+        </p>
+      }
+    }
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">{{ 'timer.nextTitle' | transloco }}</h2>
+    <div class="cards">
+      @for (c of cards(); track c.id) {
+        <button
+          type="button"
+          class="card"
+          [attr.aria-pressed]="c.id === cardId()"
+          (click)="selectCard(c)"
+        >
+          <img [src]="'/' + c.fileKey" alt="" width="60" height="42" />
+          {{ cardKey(c, 'label') | transloco }}
+          @if (c.voiceClipId) {
+            <span class="voice-mark"><calm-icon name="mic" [size]="16" /></span>
+          }
+        </button>
+      }
+      <button
+        type="button"
+        class="card record"
+        [attr.aria-pressed]="recording()"
+        (click)="recording.set(!recording())"
+      >
+        <calm-icon name="mic" [size]="32" />
+        {{ 'timer.recordCard' | transloco }}
+      </button>
+    </div>
+  </section>
+
+  @if (recording() && card(); as c) {
+    <section class="recorder" [attr.aria-label]="'timer.recordCard' | transloco">
+      <calm-recorder [intro]="'timer.recordIntro'" (recorded)="saveVoice($event)" />
+    </section>
+  }
+
+  @if (card(); as c) {
+    <section class="preview" [attr.aria-label]="'timer.previewLabel' | transloco">
+      <button
+        type="button"
+        class="speaker"
+        [attr.aria-label]="'timer.listen' | transloco"
+        (click)="listen()"
+      >
+        <calm-icon name="speaker" />
+      </button>
+      <div class="preview-text">
+        <span class="preview-label">{{ 'timer.previewLabel' | transloco }}</span>
+        @if (c.voiceClipId) {
+          <p>{{ 'timer.yourVoice' | transloco: { card: (cardKey(c, 'label') | transloco) } }}</p>
+          <button type="button" class="link" (click)="removeVoice()">
+            {{ 'timer.removeVoice' | transloco }}
+          </button>
+        } @else {
+          <p>“{{ cardKey(c, 'now') | transloco }}”</p>
+        }
+      </div>
+    </section>
+  }
+</main>
+
+<div class="bottom">
+  <button
+    type="button"
+    class="start"
+    [disabled]="!choice() || !card() || starting()"
+    (click)="start()"
+  >
+    {{ 'timer.start' | transloco }}
+    <calm-icon name="forward" />
+  </button>
+</div>
