@@ -59,7 +59,7 @@ Icons are inline stroke SVGs (2 px, round caps). Don't use emoji. Build them as 
 
 An original red parrot: blue-and-yellow wings with a green tip, a three-feather crest, white face patches, big eyes with a highlight, pink cheeks, a cream hooked beak, a tri-color tail. The canvas boards are `Loro` (component) and `KikoHoja` (design sheet). The name "Kiko" is a placeholder until the child picks one.
 
-Built in R1-14 as `KikoComponent` (`<calm-kiko>`), an inline SVG with these inputs:
+Built in R1-14 as `Kiko` (`apps/web/src/app/shared/kiko/kiko.ts`, `<calm-kiko>`), an inline SVG with these inputs:
 
 | Input | Default | Notes |
 | --- | --- | --- |

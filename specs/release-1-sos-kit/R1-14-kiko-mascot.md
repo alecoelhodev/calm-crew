@@ -6,13 +6,15 @@
 Kiko, the parrot, is one reusable Angular component that every child screen (and the parent home header) uses. He moves gently, reacts when tapped, and stays still when the phone asks for reduced motion.
 
 ## Scope
-- `apps/web/src/app/shared/kiko/kiko.component.ts` (standalone, `OnPush`, signal inputs): inline SVG copied from the `Loro` board geometry (viewBox `0 0 200 240`).
+- `apps/web/src/app/shared/kiko/kiko.ts` (`<calm-kiko>`; standalone, `OnPush`, signal inputs; Angular 22 file naming without `.component`): inline SVG copied from the `Loro` board geometry (viewBox `0 0 200 240`).
 - Inputs: `size`, `body`, `perch`, `say`, `motion`, `interactive` (defaults in 04-design.md). Belly color = `body` lightened 35%.
 - Public `play()`: the hop, wing flaps and beak opening via the Web Animations API on the SVG groups (`transform-box: fill-box` with the transform origins from the board); the bubble shows for 1.8 s.
 - Idle motion: SVG `animateTransform`/`animate` or CSS keyframes with the durations in 04-design.md.
 - Reduced motion: read `matchMedia('(prefers-reduced-motion: reduce)')` and react to changes; with it on, no idle motion and no hop, but the bubble still shows.
 - Accessibility: a `<button>` with `aria-label` "Kiko, el loro" when interactive; `aria-hidden` and no button when not.
-- Tap plays a short spoken prompt through `SpokenPromptService` (key `kiko.hola`).
+- Tap plays a short spoken prompt through `SpokenPrompt` (key `kiko.hola`).
+- Art colors are `--cc-kiko-*` tokens in `_tokens.scss`; only the body color is an input.
+- `/dev/kiko` is registered only in dev builds (`ngDevMode`), so production drops it.
 
 ## Out of scope
 - Screen layouts that place Kiko (their own tasks).

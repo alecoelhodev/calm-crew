@@ -1,0 +1,120 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cc-on-primary-container);
+  outline-offset: 4px;
+}
+
+svg {
+  overflow: visible;
+  display: block;
+}
+
+.hop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.wing-left {
+  transform-box: fill-box;
+  transform-origin: 90% 10%;
+}
+
+.wing-right {
+  transform-box: fill-box;
+  transform-origin: 10% 10%;
+}
+
+.beak-low {
+  transform-box: fill-box;
+  transform-origin: 10% 10%;
+  fill: var(--cc-kiko-beak-low);
+}
+
+.branch {
+  fill: none;
+  stroke: var(--cc-kiko-branch);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.leaf,
+.green {
+  fill: var(--cc-kiko-green);
+}
+
+.blue {
+  fill: var(--cc-kiko-blue);
+}
+
+.yellow {
+  fill: var(--cc-kiko-yellow);
+}
+
+.feet {
+  fill: var(--cc-kiko-feet);
+}
+
+.face {
+  fill: var(--cc-kiko-face);
+}
+
+.eye {
+  fill: var(--cc-kiko-eye);
+}
+
+.shine {
+  fill: var(--cc-kiko-shine);
+}
+
+.cheek {
+  fill: var(--cc-kiko-cheek);
+  opacity: 0.85;
+}
+
+.beak {
+  fill: var(--cc-kiko-beak);
+  stroke: var(--cc-kiko-beak-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.bubble-shape {
+  fill: var(--cc-kiko-bubble);
+  stroke: var(--cc-kiko-bubble-line);
+  stroke-width: 2;
+}
+
+.note {
+  fill: var(--cc-kiko-note);
+}
+
+.note-stem {
+  fill: none;
+  stroke: var(--cc-kiko-note);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.heart {
+  fill: var(--cc-kiko-heart);
+}
+
+.star {
+  fill: var(--cc-kiko-yellow);
+  stroke: var(--cc-kiko-star-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}

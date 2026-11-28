@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Icon } from '../../../shared/icon/icon';
 import { IconName } from '../../../shared/icon/icons';
+import { Kiko } from '../../../shared/kiko/kiko';
 import { SosButton } from '../../../shared/sos-button/sos-button';
 
 interface Tile {
@@ -15,7 +16,7 @@ interface Tile {
 /** Parent home (Prepárate tab), canvas board `Main`. Check-in and backup show empty states until R1-12 / R2-03. */
 @Component({
   selector: 'calm-home',
-  imports: [RouterLink, TranslocoPipe, Icon, SosButton],
+  imports: [RouterLink, TranslocoPipe, Icon, Kiko, SosButton],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

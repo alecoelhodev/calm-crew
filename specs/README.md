@@ -35,7 +35,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 | R1-02 | [Workspace scaffold](release-1-sos-kit/R1-02-workspace-scaffold.md) | done |
 | R1-03 | [Audio check on your phone (gate)](release-1-sos-kit/R1-03-audio-check.md) | done |
 | R1-04 | [App shell, PWA, Spanish language file](release-1-sos-kit/R1-04-app-shell.md) | done (install on iPhone to confirm) |
-| R1-14 | [Kiko mascot component](release-1-sos-kit/R1-14-kiko-mascot.md) (do right after R1-04) | todo |
+| R1-14 | [Kiko mascot component](release-1-sos-kit/R1-14-kiko-mascot.md) (do right after R1-04) | done |
 | R1-05 | [Local data layer (Dexie)](release-1-sos-kit/R1-05-local-data-layer.md) | todo |
 | R1-06 | [Child mode and PIN](release-1-sos-kit/R1-06-child-mode-pin.md) | todo |
 | R1-07 | [Track library and three playlists](release-1-sos-kit/R1-07-playlists.md) | todo |

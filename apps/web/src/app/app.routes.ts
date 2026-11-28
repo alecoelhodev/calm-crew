@@ -4,6 +4,15 @@ import { SosPage } from './features/sos/sos-page';
 export const routes: Routes = [
   // Eager so the home-screen SOS shortcut opens without loading another chunk.
   { path: 'sos', component: SosPage },
+  // ngDevMode is a build-time constant, so production builds drop this route and its chunk.
+  ...(typeof ngDevMode !== 'undefined' && ngDevMode
+    ? [
+        {
+          path: 'dev/kiko',
+          loadComponent: () => import('./dev/kiko/kiko-dev').then((m) => m.KikoDev),
+        },
+      ]
+    : []),
   {
     path: 'nino',
     loadComponent: () => import('./features/child/child-home').then((m) => m.ChildHome),
