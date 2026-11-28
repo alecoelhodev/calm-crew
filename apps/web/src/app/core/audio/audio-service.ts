@@ -79,7 +79,7 @@ export class AudioService {
       const track = await this.repos.track.get(this.queue[this.index]);
       const src = track && !track.deletedAt ? await this.sourceFor(track) : null;
       if (run !== this.run) {
-        if (src?.startsWith('blob:')) URL.revokeObjectURL(src);
+        if (src) URL.revokeObjectURL(src);
         return;
       }
       if (!track || !src) continue;
@@ -95,15 +95,26 @@ export class AudioService {
     onEnd?.();
   }
 
+  /**
+   * Every track plays from a blob URL. Library files are fetched whole first: Safari won't play
+   * media from a URL whose server (or the service worker's cache) ignores range requests.
+   */
   private async sourceFor(track: Track): Promise<string | null> {
-    if (track.source === 'library') return `/${track.fileKey}`;
-    const blob = await this.blobs.get(track.fileKey);
+    const blob =
+      track.source === 'library'
+        ? await this.fetchLibraryFile(track.fileKey)
+        : await this.blobs.get(track.fileKey);
     return blob ? URL.createObjectURL(blob) : null;
+  }
+
+  private async fetchLibraryFile(fileKey: string): Promise<Blob | null> {
+    const response = await fetch(`/${fileKey}`);
+    return response.ok ? response.blob() : null;
   }
 
   private setSource(src: string | null): void {
     if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
-    this.objectUrl = src?.startsWith('blob:') ? src : null;
+    this.objectUrl = src;
     if (src) this.audio.src = src;
     else this.audio.removeAttribute('src');
   }
