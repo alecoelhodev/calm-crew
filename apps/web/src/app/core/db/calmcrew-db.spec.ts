@@ -1,8 +1,24 @@
 import { CalmDb, LibraryEntry } from './calmcrew-db';
 
 const library: LibraryEntry[] = [
-  { id: 'lib-drums', title: 'Tambores', bpm: 120, energy: 5, durationSec: 90, license: 'CC0' },
-  { id: 'lib-waves', title: 'Olas', bpm: 60, energy: 1, durationSec: 120, license: 'CC0' },
+  {
+    id: 'lib-drums',
+    file: 'lib-drums.wav',
+    title: 'Tambores',
+    bpm: 120,
+    energy: 5,
+    durationSec: 90,
+    license: 'CC0',
+  },
+  {
+    id: 'lib-waves',
+    file: 'lib-waves.wav',
+    title: 'Olas',
+    bpm: 60,
+    energy: 1,
+    durationSec: 120,
+    license: 'CC0',
+  },
 ];
 
 describe('CalmDb seeding', () => {
@@ -23,7 +39,7 @@ describe('CalmDb seeding', () => {
     expect(playlists.every((p) => p.childId === child.id && p.trackIds.length === 0)).toBe(true);
     expect(await db.track.get('lib-waves')).toMatchObject({
       source: 'library',
-      fileKey: 'audio/library/lib-waves.mp3',
+      fileKey: 'audio/library/lib-waves.wav',
       deletedAt: null,
     });
     expect(persist).toHaveBeenCalledOnce();
@@ -42,5 +58,18 @@ describe('CalmDb seeding', () => {
     expect(await second.playlist.count()).toBe(3);
     expect(await second.track.count()).toBe(2);
     second.close();
+  });
+
+  it('adds library tracks that a newer manifest brings, without touching existing ones', async () => {
+    const first = new CalmDb(name, library.slice(0, 1));
+    await first.open();
+    await first.track.update('lib-drums', { title: 'Renamed by the parent' });
+    first.close();
+
+    const updated = new CalmDb(name, library);
+    await updated.open();
+    expect(await updated.track.count()).toBe(2);
+    expect((await updated.track.get('lib-drums'))?.title).toBe('Renamed by the parent');
+    updated.close();
   });
 });

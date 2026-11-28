@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "placeholder-energia",
+    "file": "placeholder-energia.wav",
+    "title": "Tambores (prueba)",
+    "bpm": 120,
+    "energy": 5,
+    "durationSec": 20,
+    "license": "CC0 1.0: generated placeholder tone, CalmCrew"
+  },
+  {
+    "id": "placeholder-tranquilo",
+    "file": "placeholder-tranquilo.wav",
+    "title": "Paseo (prueba)",
+    "bpm": 90,
+    "energy": 3,
+    "durationSec": 20,
+    "license": "CC0 1.0: generated placeholder tone, CalmCrew"
+  },
+  {
+    "id": "placeholder-calma",
+    "file": "placeholder-calma.wav",
+    "title": "Nubes (prueba)",
+    "bpm": 64,
+    "energy": 1,
+    "durationSec": 20,
+    "license": "CC0 1.0: generated placeholder tone, CalmCrew"
+  }
+]

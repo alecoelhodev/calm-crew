@@ -28,7 +28,7 @@
     },
     {
       "name": "library",
-      "installMode": "lazy",
+      "installMode": "prefetch",
       "updateMode": "prefetch",
       "resources": {
         "files": ["/audio/library/**", "/coloring/**"]

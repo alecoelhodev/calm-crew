@@ -11,6 +11,7 @@ import { ICONS, IconName } from './icons';
       [attr.height]="size()"
       aria-hidden="true"
       focusable="false"
+      [style.stroke-width]="weight()"
     >
       <path [attr.d]="path()" />
     </svg>
@@ -33,5 +34,7 @@ import { ICONS, IconName } from './icons';
 export class Icon {
   readonly name = input.required<IconName>();
   readonly size = input(24);
+  /** Stroke width; the drag handle's dots use 3. */
+  readonly weight = input(2);
   protected readonly path = computed(() => ICONS[this.name()]);
 }

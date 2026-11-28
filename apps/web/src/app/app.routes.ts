@@ -27,6 +27,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/child/child-exit').then((m) => m.ChildExit),
   },
   {
+    path: 'musica',
+    canActivate: [parentOnlyGuard],
+    loadComponent: () => import('./features/music/music').then((m) => m.Music),
+  },
+  {
+    path: 'musica/anadir',
+    canActivate: [parentOnlyGuard],
+    loadComponent: () => import('./features/music/add-track/add-track').then((m) => m.AddTrack),
+  },
+  {
     path: 'pin',
     canActivate: [parentOnlyGuard],
     loadComponent: () => import('./features/settings/pin-setup/pin-setup').then((m) => m.PinSetup),

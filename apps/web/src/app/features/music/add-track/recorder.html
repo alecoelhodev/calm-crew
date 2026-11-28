@@ -1,0 +1,46 @@
+<p class="intro">{{ 'addTrack.recordIntro' | transloco }}</p>
+
+<div class="stage">
+  @if (state() === 'denied') {
+    <p class="error" role="alert">{{ 'addTrack.micDenied' | transloco }}</p>
+  }
+  <div class="bars" aria-hidden="true">
+    @for (level of levels(); track $index) {
+      <span [style.height.px]="10 + level * 54"></span>
+    }
+  </div>
+  <span class="clock" role="timer">{{ clock() }}</span>
+  @if (state() === 'recording') {
+    <button
+      type="button"
+      class="big"
+      [attr.aria-label]="'addTrack.stop' | transloco"
+      (click)="stop()"
+    >
+      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+      </svg>
+    </button>
+  } @else if (state() !== 'done') {
+    <button
+      type="button"
+      class="big"
+      [attr.aria-label]="'addTrack.start' | transloco"
+      (click)="start()"
+    >
+      <calm-icon name="mic" [size]="40" />
+    </button>
+  }
+  <span class="limit">{{ 'addTrack.maxLength' | transloco }}</span>
+</div>
+
+@if (state() === 'done') {
+  <div class="actions">
+    <button type="button" class="again" (click)="again()">
+      {{ 'addTrack.again' | transloco }}
+    </button>
+    <button type="button" class="next" (click)="continue()">
+      {{ 'addTrack.continue' | transloco }}
+    </button>
+  </div>
+}

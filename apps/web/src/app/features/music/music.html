@@ -1,0 +1,93 @@
+<calm-sub-header [title]="'music.title' | transloco" />
+
+<div class="chips" role="group" [attr.aria-label]="'music.lists' | transloco">
+  @for (k of kinds; track k) {
+    <button
+      type="button"
+      class="chip"
+      [class]="k"
+      [attr.aria-pressed]="k === kind()"
+      (click)="select(k)"
+    >
+      <span class="swatch"></span>{{ 'music.kind.' + k | transloco }}
+    </button>
+  }
+</div>
+
+<p class="about">
+  {{ 'music.about.' + kind() | transloco }} · {{ 'music.count' | transloco: { count: count() } }}
+</p>
+
+@if (tracks(); as list) {
+  @if (list.length) {
+    <ul cdkDropList [cdkDropListData]="list" (cdkDropListDropped)="drop($event)">
+      @for (track of list; track track.id; let i = $index) {
+        <li cdkDrag [class.current]="isCurrent(track)">
+          <button
+            type="button"
+            class="play"
+            [attr.aria-label]="
+              (isCurrent(track) && audio.playing() ? 'music.pause' : 'music.play')
+                | transloco: { title: track.title }
+            "
+            (click)="toggle(i)"
+          >
+            <calm-icon [name]="isCurrent(track) && audio.playing() ? 'pause' : 'play'" />
+          </button>
+          <div class="text">
+            <b>{{ track.title }}</b>
+            @if (isCurrent(track)) {
+              <span class="progress" aria-hidden="true">
+                <span [style.width.%]="(100 * audio.position()) / (track.durationSec || 1)"></span>
+              </span>
+              <span class="meta">
+                {{ 'music.source.' + track.source | transloco }} ·
+                {{ 'music.bpm' | transloco: { bpm: track.bpm } }} · {{ time(audio.position()) }} /
+                {{ time(track.durationSec) }}
+              </span>
+            } @else {
+              <span class="meta">
+                {{ 'music.source.' + track.source | transloco }} ·
+                {{ 'music.bpm' | transloco: { bpm: track.bpm } }}
+                <calm-energy-dots [energy]="track.energy" />
+              </span>
+            }
+          </div>
+          <button
+            type="button"
+            class="handle"
+            cdkDragHandle
+            [matMenuTriggerFor]="menu"
+            [attr.aria-label]="'music.moveOrRemove' | transloco: { title: track.title }"
+          >
+            <calm-icon name="drag" [weight]="3" />
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item [disabled]="i === 0" (click)="move(i, i - 1)">
+              {{ 'music.moveUp' | transloco }}
+            </button>
+            <button mat-menu-item [disabled]="i === list.length - 1" (click)="move(i, i + 1)">
+              {{ 'music.moveDown' | transloco }}
+            </button>
+            <button mat-menu-item (click)="remove(track)">{{ 'music.remove' | transloco }}</button>
+          </mat-menu>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">{{ 'music.empty' | transloco }}</p>
+  }
+}
+
+<div class="actions">
+  <a
+    class="record"
+    routerLink="/musica/anadir"
+    [queryParams]="{ lista: param[kind()], origen: 'grabar' }"
+  >
+    <calm-icon name="mic" />{{ 'music.record' | transloco }}
+  </a>
+  <a class="add" routerLink="/musica/anadir" [queryParams]="{ lista: param[kind()] }">
+    <calm-icon name="plus" />{{ 'music.add' | transloco }}
+  </a>
+</div>

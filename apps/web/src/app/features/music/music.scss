@@ -1,0 +1,205 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  background: var(--cc-surface);
+  color: var(--cc-ink);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px 4px;
+}
+
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--cc-outline);
+  background: var(--cc-card);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--cc-muted-strong);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--kind-container);
+  border-color: var(--kind-strong);
+  color: var(--on-kind-container);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--kind);
+}
+
+.about {
+  margin: 8px 20px 12px;
+  font-size: 14px;
+  color: var(--cc-muted);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+li {
+  background: var(--cc-card);
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--cc-shadow-card);
+}
+
+li.current {
+  box-shadow: 0 0 0 2px var(--kind-strong);
+}
+
+.play {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 16px;
+  border: 0;
+  background: var(--kind-container);
+  color: var(--on-kind-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+li.current .play {
+  background: var(--kind-strong);
+  color: var(--cc-on-primary);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.text b {
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--cc-muted);
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--kind-container);
+  display: block;
+}
+
+.progress span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--kind-strong);
+}
+
+.handle {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--cc-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.empty {
+  margin: 24px 20px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1.5px dashed var(--cc-outline-dashed);
+  color: var(--cc-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.actions {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.actions a {
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 18px;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.record {
+  background: var(--cc-card);
+  color: var(--cc-primary-text);
+  box-shadow: var(--cc-shadow-raised);
+}
+
+.add {
+  background: var(--cc-primary);
+  color: var(--cc-on-primary);
+  box-shadow: var(--cc-shadow-fab);
+}
+
+.chip:focus-visible,
+.play:focus-visible,
+.handle:focus-visible,
+.actions a:focus-visible {
+  outline: 3px solid var(--cc-on-primary-container);
+  outline-offset: 2px;
+}
+
+.cdk-drag-preview {
+  box-shadow: var(--cc-shadow-raised);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}

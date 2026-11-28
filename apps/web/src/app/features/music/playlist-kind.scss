@@ -1,0 +1,24 @@
+// Per-playlist colors as local variables, set by a class on the host or on an element.
+:host(.energy_out),
+.energy_out {
+  --kind: var(--cc-energy);
+  --kind-container: var(--cc-energy-container);
+  --on-kind-container: var(--cc-on-energy-container);
+  --kind-strong: var(--cc-energy-strong);
+}
+
+:host(.steady),
+.steady {
+  --kind: var(--cc-steady);
+  --kind-container: var(--cc-steady-container);
+  --on-kind-container: var(--cc-on-steady-container);
+  --kind-strong: var(--cc-steady);
+}
+
+:host(.calm),
+.calm {
+  --kind: var(--cc-calm);
+  --kind-container: var(--cc-calm-container);
+  --on-kind-container: var(--cc-on-primary-container);
+  --kind-strong: var(--cc-primary);
+}
