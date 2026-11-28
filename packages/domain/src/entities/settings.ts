@@ -1,12 +1,16 @@
 import { BaseEntity } from './base-entity';
 
-/** Single record, device only, never synced. PIN fields are filled in R1-06. */
+/** Single record (id `device`), device only, never synced. */
 export interface Settings extends BaseEntity {
   pinHash: string | null;
   pinSalt: string | null;
   pinFailedCount: number;
+  /** How many times the pad has locked since the last correct PIN; sets the next lock length. */
+  pinLockouts: number;
   pinLockedUntil: string | null;
-  /** 0–100, the loudest child mode may play. */
+  /** While true, every route except child mode redirects to it. */
+  childMode: boolean;
+  /** 20–100, the loudest child mode may play, in percent. */
   childVolumeCap: number;
   language: 'es';
 }

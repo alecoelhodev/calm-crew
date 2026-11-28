@@ -37,7 +37,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 | R1-04 | [App shell, PWA, Spanish language file](release-1-sos-kit/R1-04-app-shell.md) | done (install on iPhone to confirm) |
 | R1-14 | [Kiko mascot component](release-1-sos-kit/R1-14-kiko-mascot.md) (do right after R1-04) | done |
 | R1-05 | [Local data layer (Dexie)](release-1-sos-kit/R1-05-local-data-layer.md) | done |
-| R1-06 | [Child mode and PIN](release-1-sos-kit/R1-06-child-mode-pin.md) | todo |
+| R1-06 | [Child mode and PIN](release-1-sos-kit/R1-06-child-mode-pin.md) | done (PIN recovery waits for a design) |
 | R1-07 | [Track library and three playlists](release-1-sos-kit/R1-07-playlists.md) | todo |
 | R1-08 | [Slowing-sequence track picker](release-1-sos-kit/R1-08-track-picker.md) | todo |
 | R1-09 | [SOS flow](release-1-sos-kit/R1-09-sos-flow.md) | todo |

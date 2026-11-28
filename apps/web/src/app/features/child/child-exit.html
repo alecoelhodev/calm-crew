@@ -1,0 +1,29 @@
+<header>
+  <a class="close" routerLink="/nino" [attr.aria-label]="'child.backToChild' | transloco">
+    <calm-icon name="close" />
+  </a>
+</header>
+
+<div class="middle">
+  <calm-kiko [size]="96" say="heart" [interactive]="false" />
+  @if (locked()) {
+    <div class="locked" role="timer" [attr.aria-label]="'pin.locked' | transloco">
+      <calm-icon name="lock" [size]="22" />
+      <span>{{ countdown() }}</span>
+    </div>
+  } @else {
+    <calm-pin-dots [filled]="pin().length" />
+  }
+  <p class="sr-only" aria-live="polite">
+    @if (wrong()) {
+      {{ 'pin.wrong' | transloco }}
+    }
+  </p>
+  @if (pin().length === 4 && !locked()) {
+    <button type="button" class="enter" [disabled]="checking()" (click)="submit()">
+      {{ 'pin.enter' | transloco }}
+    </button>
+  }
+</div>
+
+<calm-pin-keypad [disabled]="locked() || checking()" (digit)="add($event)" (erase)="erase()" />
