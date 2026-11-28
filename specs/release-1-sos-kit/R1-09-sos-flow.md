@@ -20,12 +20,21 @@ Tap count from the home-screen shortcut: Saltar → Estamos a salvo → energy c
 - A **Ensayo** (rehearsal) mode runs the same flow with a banner, so you can practice when calm.
 - Calm music and calm cards can never be taken away as a consequence; there is no setting to do so.
 
+## Decisions made while building (2026-11-28)
+- **Music starts inside the energy tap** (ADR 0002): the flow loads tracks, the calm list and the pictures during the breathing and safety steps; if they aren't ready yet, the tap primes the player first.
+- **Spoken lines between tracks** wait for the line to finish (8 s at most) and are **skipped while the screen is off**, so they can never stall the music when locked.
+- **988:** the board's single button calls `tel:988`; a small "Escribir al 988" link under it opens `sms:988`.
+- **Rehearsal** is `/sos?ensayo`, opened from a new row in Ajustes ("Ensayar el SOS"). Not on the canvas yet: approve or move it.
+- **Preset pictures** are SVG files in `public/pictures/presets/`, seeded as `picture` records (`kind: preset`) on every open, like library tracks.
+- **Breathing** speaks "Inhala"/"Exhala". iOS may stay silent until the first tap when SOS opens from the home screen (speech needs a gesture); the visual guide still runs.
+- **Done / close** stop the music and go home (Reconecta in R4-01).
+
 ## Out of scope
 - Logging the incident (R4-02). Learned track weights (R4-04).
 
 ## Acceptance checks
-- [ ] In airplane mode, from the home-screen shortcut: music plays after exactly 3 taps, in under 5 seconds (time it 5 times).
-- [ ] The safety step appears in every run, including rehearsal.
+- [ ] In airplane mode, from the home-screen shortcut: music plays after exactly 3 taps, in under 5 seconds (time it 5 times). (Headless Chrome, offline, 5 runs: 3 taps each, app time 0.24–0.46 s. Time it by hand on the iPhone at R1-13.)
+- [x] The safety step appears in every run, including rehearsal.
 - [ ] With the screen locked, the sequence keeps playing (on devices that passed R1-03).
 - [ ] Every prompt is spoken; no step needs the child to read.
 

@@ -13,6 +13,7 @@ import {
 } from '@calmcrew/domain';
 import Dexie, { Table, Transaction } from 'dexie';
 import libraryManifest from '../../../content/library-manifest.json';
+import presetPictures from '../../../content/preset-pictures.json';
 
 /** One entry of `src/content/library-manifest.json`. Ids are fixed so every device shares them. */
 export interface LibraryEntry {
@@ -24,6 +25,14 @@ export interface LibraryEntry {
   energy: Energy;
   durationSec: number;
   license: string;
+}
+
+/** One entry of `src/content/preset-pictures.json`: the SOS picture choices until calm cards (R2-05). */
+export interface PresetEntry {
+  id: string;
+  /** File name under `public/pictures/presets/`. */
+  file: string;
+  label: string;
 }
 
 export interface StoredBlob {
@@ -45,6 +54,7 @@ export class CalmDb extends Dexie {
   constructor(
     name = 'calmcrew',
     library: readonly LibraryEntry[] = libraryManifest as LibraryEntry[],
+    presets: readonly PresetEntry[] = presetPictures,
   ) {
     super(name);
     this.version(1).stores({
@@ -58,8 +68,11 @@ export class CalmDb extends Dexie {
     });
     // Dexie fires populate once, inside the transaction that creates the database, so a reload or a second tab can't seed twice.
     this.on('populate', (tx) => seed(tx));
-    // Runs on every open, so tracks added to the manifest in an app update reach existing installs.
-    this.on('ready', () => addMissingLibraryTracks(this, library));
+    // Runs on every open, so content added in an app update reaches existing installs.
+    this.on('ready', async () => {
+      await addMissingLibraryTracks(this, library);
+      await addMissingPresetPictures(this, presets);
+    });
   }
 }
 
@@ -110,4 +123,24 @@ async function addMissingLibraryTracks(
       deletedAt: null,
     }));
   if (missing.length) await db.track.bulkPut(missing);
+}
+
+async function addMissingPresetPictures(
+  db: CalmDb,
+  presets: readonly PresetEntry[],
+): Promise<void> {
+  const existing = new Set(await db.picture.where('kind').equals('preset').primaryKeys());
+  const now = new Date().toISOString();
+  const missing: Picture[] = presets
+    .filter(({ id }) => !existing.has(id))
+    .map(({ id, file, label }) => ({
+      id,
+      kind: 'preset',
+      fileKey: `pictures/presets/${file}`,
+      label,
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    }));
+  if (missing.length) await db.picture.bulkPut(missing);
 }

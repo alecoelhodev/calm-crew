@@ -58,7 +58,9 @@
     "language": "Idioma",
     "languageValue": "Español",
     "safety": "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH. Si alguien corre peligro, llama al 911. En una crisis de salud mental, llama o escribe al 988.",
-    "pinHintNone": "Aún no hay PIN · crear"
+    "pinHintNone": "Aún no hay PIN · crear",
+    "rehearse": "Ensayar el SOS",
+    "rehearseHint": "El mismo camino, para practicar en calma"
   },
   "reconnect": {
     "title": "Reconecta",
@@ -72,8 +74,7 @@
     "call911": "911",
     "call911Hint": "Emergencias",
     "call988": "988",
-    "call988Hint": "Llamar o escribir",
-    "placeholder": "La música del SOS llega en la próxima versión."
+    "call988Hint": "Llamar o escribir"
   },
   "child": {
     "exit": "Salir del modo niño (pide PIN)",
@@ -188,5 +189,57 @@
     "listen": "Escuchar {{ title }}",
     "addTitle": "Añadir {{ title }}",
     "inList": "Ya está en la lista"
+  },
+  "sos": {
+    "step": "Paso {{ step }} de 3",
+    "rehearsal": "Ensayo · practicando en calma",
+    "breatheTitle": "Primero tú",
+    "breatheText": "Respira conmigo un minuto.",
+    "inhale": "Inhala",
+    "exhale": "Exhala",
+    "inhaleWord": "Inhala",
+    "exhaleWord": "Exhala",
+    "breatheLeft": "Inhala 4 · exhala 6 · quedan {{ left }}",
+    "skip": "Saltar",
+    "safe": "Estamos a salvo",
+    "text988": "Escribir al 988",
+    "energyTitle": "¿Cómo está su energía?",
+    "energyText": "Toca un color. La música empieza ya.",
+    "energyLevels": "Nivel de energía",
+    "energy": {
+      "5": "Muy alta",
+      "4": "Alta",
+      "3": "Media",
+      "2": "Baja",
+      "1": "Ya bajando"
+    },
+    "badge": "SOS · {{ time }}",
+    "nowPlaying": "Sonando",
+    "slowing": "bajando el ritmo",
+    "calming": "en calma",
+    "pause": "Pausar",
+    "play": "Seguir",
+    "next": "Siguiente canción",
+    "sequence": "Secuencia: {{ bpms }} BPM",
+    "noTracks": "No hay canciones en las listas todavía. Añádelas en Música cuando estén en calma.",
+    "starting": "Empezando la música…",
+    "whatToSay": "Qué decir",
+    "hearLine": "Escuchar la frase",
+    "scripts": {
+      "here": "Estoy aquí contigo.",
+      "safe": "Estás a salvo. Yo te cuido.",
+      "breathe": "Vamos a respirar despacio, como un globo.",
+      "feel": "Está bien sentirse así. Te escucho.",
+      "wait": "Cuando estés lista, aquí estoy."
+    },
+    "choicesLabel": "Ella elige",
+    "showHer": "Muéstrale el teléfono: ella elige",
+    "choices": {
+      "agua": "¿Quieres agua?",
+      "abrazo": "¿Quieres un abrazo?",
+      "rincon": "¿Vamos al rincón tranquilo?",
+      "colorear": "¿Quieres colorear?"
+    },
+    "calmNow": "Ya estamos en calma"
   }
 }

@@ -14,17 +14,29 @@ export class SpokenPrompt {
   private readonly childMode = inject(ChildMode);
   private current: HTMLAudioElement | null = null;
 
-  async speak(key: string): Promise<PromptOutcome> {
+  async speak(key: string, onDone?: () => void): Promise<PromptOutcome> {
     this.stop();
     const audio = new Audio(`/audio/prompts/${key}.mp3`);
     audio.volume = this.childMode.volume();
+    audio.onended = () => onDone?.();
     this.current = audio;
     try {
       await audio.play();
       return 'recording';
     } catch {
-      return this.speakText(this.transloco.translate(key));
+      return this.speakText(this.transloco.translate(key), onDone);
     }
+  }
+
+  /** Speaks the prompt and resolves when it has finished, or after `maxMs` at the latest. */
+  speakToEnd(key: string, maxMs = 8000): Promise<void> {
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, maxMs);
+      void this.speak(key, () => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
   }
 
   stop(): void {
@@ -33,9 +45,14 @@ export class SpokenPrompt {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
   }
 
-  private speakText(text: string): PromptOutcome {
-    if (!('speechSynthesis' in window)) return 'silent';
+  private speakText(text: string, onDone?: () => void): PromptOutcome {
+    if (!('speechSynthesis' in window)) {
+      onDone?.();
+      return 'silent';
+    }
     const utterance = new SpeechSynthesisUtterance(text);
+    utterance.onend = () => onDone?.();
+    utterance.onerror = () => onDone?.();
     const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('es'));
     utterance.volume = this.childMode.volume();
     utterance.lang = voice?.lang ?? 'es';
