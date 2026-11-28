@@ -20,7 +20,7 @@ A pure function that builds the SOS playlist: start near the energy level the pa
 - When the SOS loop repeats, it replays only the calm-down tracks.
 
 ## Acceptance checks
-- [ ] `npm test -w packages/domain` passes with the tests below.
+- [x] `npm test -w packages/domain` passes with the tests below.
 
 ## Tests (required)
 - Always ends with every calm-down track, in playlist order.
@@ -29,6 +29,15 @@ A pure function that builds the SOS playlist: start near the energy level the pa
 - Empty library → returns the calm-down playlist; empty calm playlist → returns the steps only, and never throws.
 - `startEnergy` 1 → starts in the calm range immediately.
 - `weights` change the choice only between candidates in the same BPM window.
+
+## Decisions made while building (2026-11-28)
+- **Energy 1 with a calm list → the calm list only.** Otherwise a calm list whose first track is faster than the energy-1 tracks would start with faster songs.
+- **"BPM never goes up" covers the steps and the hand-over into the first calm track.** The calm list itself plays in the parent's order, whatever its tempos. Stepping tracks slower than the first calm track are skipped.
+- **Steps never use calm-list tracks**, so nothing plays twice. Calm ids that no longer exist, and repeats, are dropped.
+- **Never throws:** `stepBpm` outside 10–15 is clamped.
+- **Two tracks per step:** the second is the closest unused track within 5 BPM at or below the first.
+- **Weights:** decide between candidates in the same BPM window (and start-energy ties), never in the fallback "closest below" pick.
+- Property tests run 2,000 random libraries each. Planted bugs (letting faster tracks in, reusing calm tracks, ignoring the hand-over floor) all fail them.
 
 ## Notes
 - Switching between tracks avoids audio time-stretching, which sounds unnatural to children.
