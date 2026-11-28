@@ -39,7 +39,7 @@ Status: `todo` · `doing` · `done` · `blocked`
 | R1-05 | [Local data layer (Dexie)](release-1-sos-kit/R1-05-local-data-layer.md) | done |
 | R1-06 | [Child mode and PIN](release-1-sos-kit/R1-06-child-mode-pin.md) | done (PIN recovery deferred) |
 | R1-07 | [Track library and three playlists](release-1-sos-kit/R1-07-playlists.md) | done (add-track boards pending approval; lock screen to check on iPhone) |
-| R1-08 | [Slowing-sequence track picker](release-1-sos-kit/R1-08-track-picker.md) | todo |
+| R1-08 | [Slowing-sequence track picker](release-1-sos-kit/R1-08-track-picker.md) | done |
 | R1-09 | [SOS flow](release-1-sos-kit/R1-09-sos-flow.md) | todo |
 | R1-10 | [Song timer](release-1-sos-kit/R1-10-song-timer.md) | todo |
 | R1-11 | [Say it, hear it](release-1-sos-kit/R1-11-say-it-hear-it.md) | todo |
