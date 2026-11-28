@@ -73,7 +73,7 @@ describe('AudioService', () => {
     const service = TestBed.inject(AudioService);
     const onEnd = vi.fn();
     await service.playQueue(['a', 'b'], { onEnd });
-    expect(FakeAudio.last.src).toBe('blob:track-1');
+    expect(FakeAudio.last.src).toBe('blob:track-2');
     expect(service.current()?.title).toBe('Uno');
 
     FakeAudio.last.end();
@@ -113,12 +113,12 @@ describe('AudioService', () => {
   it('plays library files from a blob URL and revokes it when moving on', async () => {
     const service = TestBed.inject(AudioService);
     await service.playQueue(['a', 'b']);
-    expect(FakeAudio.last.src).toBe('blob:track-1');
+    expect(FakeAudio.last.src).toBe('blob:track-2');
 
     FakeAudio.last.end();
     await flush();
-    expect(FakeAudio.last.src).toBe('blob:track-2');
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:track-1');
+    expect(FakeAudio.last.src).toBe('blob:track-3');
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:track-2');
   });
 
   it('skips a library file the server no longer has', async () => {
@@ -127,5 +127,12 @@ describe('AudioService', () => {
     const service = TestBed.inject(AudioService);
     await service.playQueue(['m', 'b']);
     expect(service.current()?.title).toBe('Dos');
+  });
+
+  it('starts playing inside the tap, before loading the track, so iOS allows it', () => {
+    const service = TestBed.inject(AudioService);
+    void service.playQueue(['a']);
+    expect(FakeAudio.last.play).toHaveBeenCalledOnce();
+    expect(FakeAudio.last.src).toBe('blob:track-1');
   });
 });
