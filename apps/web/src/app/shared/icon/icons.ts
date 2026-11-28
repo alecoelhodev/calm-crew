@@ -23,6 +23,9 @@ export const ICONS = {
   child: `${circle(12, 8, 4)}M5 21a7 7 0 0 1 14 0`,
   volume: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6',
   language: 'M4 5h16v11H8l-4 4z',
+  speaker: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',
+  close: 'M6 6l12 12M18 6L6 18',
+  erase: 'M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6',
 } as const;
 
 export type IconName = keyof typeof ICONS;

@@ -1,24 +1,39 @@
 import { Routes } from '@angular/router';
+import { childOnlyGuard, parentOnlyGuard } from './core/child-mode/child-mode.guard';
 import { SosPage } from './features/sos/sos-page';
 
+// While child mode is on, every route outside /nino redirects there (R1-06).
 export const routes: Routes = [
   // Eager so the home-screen SOS shortcut opens without loading another chunk.
-  { path: 'sos', component: SosPage },
+  { path: 'sos', component: SosPage, canActivate: [parentOnlyGuard] },
   // ngDevMode is a build-time constant, so production builds drop this route and its chunk.
   ...(typeof ngDevMode !== 'undefined' && ngDevMode
     ? [
         {
           path: 'dev/kiko',
+          canActivate: [parentOnlyGuard],
           loadComponent: () => import('./dev/kiko/kiko-dev').then((m) => m.KikoDev),
         },
       ]
     : []),
   {
     path: 'nino',
+    canActivate: [childOnlyGuard],
     loadComponent: () => import('./features/child/child-home').then((m) => m.ChildHome),
   },
   {
+    path: 'nino/salir',
+    canActivate: [childOnlyGuard],
+    loadComponent: () => import('./features/child/child-exit').then((m) => m.ChildExit),
+  },
+  {
+    path: 'pin',
+    canActivate: [parentOnlyGuard],
+    loadComponent: () => import('./features/settings/pin-setup/pin-setup').then((m) => m.PinSetup),
+  },
+  {
     path: '',
+    canActivate: [parentOnlyGuard],
     loadComponent: () => import('./layout/parent-shell/parent-shell').then((m) => m.ParentShell),
     children: [
       { path: '', loadComponent: () => import('./features/prepare/home/home').then((m) => m.Home) },

@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { ChildMode } from '../child-mode/child-mode';
 
 export type PromptOutcome = 'recording' | 'speech' | 'silent';
 
@@ -10,11 +11,13 @@ export type PromptOutcome = 'recording' | 'speech' | 'silent';
 @Injectable({ providedIn: 'root' })
 export class SpokenPrompt {
   private readonly transloco = inject(TranslocoService);
+  private readonly childMode = inject(ChildMode);
   private current: HTMLAudioElement | null = null;
 
   async speak(key: string): Promise<PromptOutcome> {
     this.stop();
     const audio = new Audio(`/audio/prompts/${key}.mp3`);
+    audio.volume = this.childMode.volume();
     this.current = audio;
     try {
       await audio.play();
@@ -34,6 +37,7 @@ export class SpokenPrompt {
     if (!('speechSynthesis' in window)) return 'silent';
     const utterance = new SpeechSynthesisUtterance(text);
     const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('es'));
+    utterance.volume = this.childMode.volume();
     utterance.lang = voice?.lang ?? 'es';
     if (voice) utterance.voice = voice;
     speechSynthesis.speak(utterance);

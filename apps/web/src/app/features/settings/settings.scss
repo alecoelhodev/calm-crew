@@ -32,11 +32,21 @@ section {
   text-decoration: none;
 }
 
+button.row {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .row + .row {
   border-top: 1px solid var(--cc-divider);
 }
 
-a.row:focus-visible {
+a.row:focus-visible,
+button.row:focus-visible {
   outline: 3px solid var(--cc-on-primary-container);
   outline-offset: -3px;
 }

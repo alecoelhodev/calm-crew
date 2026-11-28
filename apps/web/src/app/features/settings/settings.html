@@ -4,19 +4,19 @@
 
 <main>
   <section [attr.aria-label]="'settings.childSection' | transloco">
-    <a class="row" routerLink="/nino">
+    <button type="button" class="row" (click)="openChildMode()">
       <span class="row-icon steady"><calm-icon name="child" /></span>
       <span class="text">
         <b>{{ 'settings.openChild' | transloco }}</b>
         <span>{{ 'settings.openChildHint' | transloco }}</span>
       </span>
       <calm-icon class="chevron" name="chevron" />
-    </a>
+    </button>
     <a class="row" routerLink="/pin">
       <span class="row-icon"><calm-icon name="lock" /></span>
       <span class="text">
         <b>{{ 'settings.pin' | transloco }}</b>
-        <span>{{ 'settings.pinHint' | transloco }}</span>
+        <span>{{ (hasPin() ? 'settings.pinHint' : 'settings.pinHintNone') | transloco }}</span>
       </span>
       <calm-icon class="chevron" name="chevron" />
     </a>
@@ -31,7 +31,7 @@
           matSliderThumb
           aria-labelledby="volume-label"
           [value]="volume()"
-          (valueChange)="volume.set($event)"
+          (valueChange)="setVolume($event)"
         />
       </mat-slider>
     </div>

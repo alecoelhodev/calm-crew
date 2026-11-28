@@ -1,0 +1,72 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  height: 100dvh;
+  overflow: hidden;
+  padding: max(20px, env(safe-area-inset-top)) 28px max(36px, env(safe-area-inset-bottom));
+  background: var(--cc-surface);
+  color: var(--cc-ink);
+}
+
+.close {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cc-muted);
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-top: 24px;
+}
+
+.locked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--cc-muted);
+}
+
+.enter {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  border: 0;
+  background: var(--cc-primary);
+  color: var(--cc-on-primary);
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.close:focus-visible,
+.enter:focus-visible {
+  outline: 3px solid var(--cc-on-primary-container);
+  outline-offset: 2px;
+}
+
+calm-pin-keypad {
+  margin-top: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}

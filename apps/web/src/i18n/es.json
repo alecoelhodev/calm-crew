@@ -57,7 +57,8 @@
     "musicHint": "Tus tres listas",
     "language": "Idioma",
     "languageValue": "Español",
-    "safety": "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH. Si alguien corre peligro, llama al 911. En una crisis de salud mental, llama o escribe al 988."
+    "safety": "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH. Si alguien corre peligro, llama al 911. En una crisis de salud mental, llama o escribe al 988.",
+    "pinHintNone": "Aún no hay PIN · crear"
   },
   "reconnect": {
     "title": "Reconecta",
@@ -75,7 +76,16 @@
     "placeholder": "La música del SOS llega en la próxima versión."
   },
   "child": {
-    "backToParent": "Volver al modo padre"
+    "exit": "Salir del modo niño (pide PIN)",
+    "backToChild": "Volver al modo niño",
+    "listenAgain": "Escuchar otra vez",
+    "activities": "Actividades",
+    "tiles": {
+      "music": "Música",
+      "coloring": "Colorear a Kiko",
+      "repeat": "Kiko repite lo que dices",
+      "feelings": "¿Cómo me siento?"
+    }
   },
   "prompts": {
     "welcome": "¡Hola! Vamos a jugar."
@@ -91,5 +101,21 @@
     "kikoGreen": "Verde",
     "kikoPurple": "Morado",
     "kikoStill": "Quieto"
+  },
+  "pin": {
+    "dots": "{{ count }} de 4 dígitos",
+    "erase": "Borrar",
+    "enter": "Entrar",
+    "wrong": "PIN incorrecto",
+    "locked": "Bloqueado por demasiados intentos. Espera para probar otra vez."
+  },
+  "pinSetup": {
+    "step": "Paso {{ step }} de 2",
+    "title": "Crea tu PIN",
+    "confirmTitle": "Confirma tu PIN",
+    "text": "4 números para salir del modo niño. Ella no lo necesita.",
+    "hint": "Luego lo escribes otra vez para confirmar.",
+    "confirmHint": "Escríbelo otra vez.",
+    "mismatch": "No coinciden. Empieza otra vez."
   }
 }

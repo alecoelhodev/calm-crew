@@ -1,0 +1,27 @@
+<div class="progress">
+  <a class="back" routerLink="/ajustes" [attr.aria-label]="'common.back' | transloco">
+    <calm-icon name="back" />
+  </a>
+  <span class="bar on"></span>
+  <span class="bar" [class.on]="step() === 2"></span>
+  {{ 'pinSetup.step' | transloco: { step: step() } }}
+</div>
+
+<div class="intro">
+  <calm-kiko [size]="72" say="heart" [interactive]="false" />
+  <div>
+    <h1>{{ (step() === 1 ? 'pinSetup.title' : 'pinSetup.confirmTitle') | transloco }}</h1>
+    <p>{{ 'pinSetup.text' | transloco }}</p>
+  </div>
+</div>
+
+<calm-pin-dots class="dots" [filled]="pin().length" />
+<p class="hint" aria-live="polite">
+  @if (mismatch()) {
+    {{ 'pinSetup.mismatch' | transloco }}
+  } @else {
+    {{ (step() === 1 ? 'pinSetup.hint' : 'pinSetup.confirmHint') | transloco }}
+  }
+</p>
+
+<calm-pin-keypad [compact]="true" [disabled]="saving()" (digit)="add($event)" (erase)="erase()" />
