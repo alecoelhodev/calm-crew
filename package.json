@@ -14,7 +14,7 @@
     "start": "npm run start -w @calmcrew/web",
     "build": "npm run build -w @calmcrew/web",
     "test": "npm run test --workspaces --if-present",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "eslint . --max-warnings=0 && node scripts/check-ui-rules.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "serve:dist": "npm run build && node scripts/serve-dist.mjs"

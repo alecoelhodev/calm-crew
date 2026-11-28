@@ -1,0 +1,12 @@
+@if (variant() === 'card') {
+  <a class="card" routerLink="/sos">
+    <span class="ring"><calm-icon name="sos" [size]="30" /></span>
+    <span class="text">
+      <span class="title">{{ 'sosButton.title' | transloco }}</span>
+      <span class="subtitle">{{ 'sosButton.subtitle' | transloco }}</span>
+    </span>
+    <calm-icon name="forward" />
+  </a>
+} @else {
+  <a class="pill" routerLink="/sos">{{ 'sosButton.title' | transloco }}</a>
+}

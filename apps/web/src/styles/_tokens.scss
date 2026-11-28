@@ -1,0 +1,68 @@
+// Design tokens from specs/04-design.md (canvas "CalmCrew app screens").
+// The only place raw color values are allowed; components use these variables.
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
+:root {
+  // Parent mode
+  --cc-primary: #5b45c9;
+  --cc-on-primary: #ffffff;
+  --cc-primary-container: #e9e4fb;
+  --cc-primary-container-soft: #ece8fc;
+  --cc-on-primary-container: #2e2380;
+  --cc-primary-text: #4a3aa8;
+  --cc-surface: #f6f4fb;
+  --cc-card: #ffffff;
+  --cc-ink: #1f1b2e;
+  --cc-muted: #5b5670;
+  --cc-muted-strong: #4f4a66;
+  --cc-subtle: #8a84a3;
+  --cc-outline: #d6d0ee;
+  --cc-outline-dashed: #c9c2e8;
+  --cc-divider: #eeebf6;
+
+  --cc-sos: #c2393a;
+  --cc-on-sos: #ffffff;
+  --cc-sos-glow: rgba(194, 57, 58, 0.25);
+
+  --cc-rumble-border: #f2c26b;
+  --cc-rumble-bg: #fff8e3;
+  --cc-rumble-text: #6b4a00;
+  --cc-rumble-muted: #6b5a33;
+
+  --cc-energy: #f28b66;
+  --cc-energy-container: #fde6dc;
+  --cc-on-energy-container: #7a2e12;
+  --cc-steady: #3aa79a;
+  --cc-steady-container: #d7f2ee;
+  --cc-on-steady-container: #134f48;
+  --cc-calm: #9c8ce8;
+  --cc-calm-container: #ece8fc;
+  --cc-sun-container: #fff1c9;
+  --cc-on-sun-container: #5c4300;
+
+  --cc-success-container: #ddf3e3;
+  --cc-on-success-container: #22663a;
+
+  // SOS screens
+  --cc-sos-bg: #2a2150;
+  --cc-sos-text: #ffffff;
+  --cc-sos-muted: #d9d2f5;
+
+  // Shape and elevation
+  --cc-radius-card: 24px;
+  --cc-radius-tile: 24px;
+  --cc-radius-pill: 999px;
+  --cc-shadow-card: 0 1px 3px rgba(31, 27, 46, 0.06);
+  --cc-shadow-nav: 0 4px 16px rgba(31, 27, 46, 0.08);
+
+  // Type
+  --cc-font: 'Nunito', system-ui, sans-serif;
+}

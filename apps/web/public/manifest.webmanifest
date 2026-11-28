@@ -2,6 +2,7 @@
   "name": "CalmCrew",
   "short_name": "CalmCrew",
   "lang": "es",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -15,6 +16,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "SOS",
+      "short_name": "SOS",
+      "url": "/sos",
+      "icons": [{ "src": "icons/sos-96.png", "sizes": "96x96", "type": "image/png" }]
     }
   ]
 }

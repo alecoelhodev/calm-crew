@@ -1,0 +1,188 @@
+header {
+  background: var(--cc-primary-container);
+  border-radius: 0 0 32px 32px;
+  padding: 28px 20px 24px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--cc-on-primary-container);
+}
+
+.greeting p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--cc-muted-strong);
+}
+
+main {
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rumble {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  border-radius: 28px;
+  background: var(--cc-card);
+  border: 2px solid var(--cc-rumble-border);
+  color: var(--cc-rumble-text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.rumble-label {
+  flex: 1;
+}
+
+.rumble-hint {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--cc-rumble-muted);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  height: 116px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--cc-radius-tile);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-decoration: none;
+}
+
+.tile.calm {
+  background: var(--cc-calm-container);
+  color: var(--cc-on-primary-container);
+}
+
+.tile.steady {
+  background: var(--cc-steady-container);
+  color: var(--cc-on-steady-container);
+}
+
+.tile.energy {
+  background: var(--cc-energy-container);
+  color: var(--cc-on-energy-container);
+}
+
+.tile.sun {
+  background: var(--cc-sun-container);
+  color: var(--cc-on-sun-container);
+}
+
+.tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cc-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-label {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.check-in {
+  background: var(--cc-card);
+  border-radius: var(--cc-radius-card);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--cc-shadow-card);
+}
+
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: 2px dashed var(--cc-outline);
+  box-sizing: border-box;
+  flex: none;
+}
+
+.check-in-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.check-in-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.check-in-sub {
+  font-size: 13px;
+  color: var(--cc-muted);
+}
+
+.backup {
+  background: var(--cc-card);
+  border-radius: 20px;
+  padding: 0 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed var(--cc-outline-dashed);
+  color: var(--cc-muted);
+}
+
+.backup-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--cc-muted-strong);
+}
+
+.backup a {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--cc-primary-text);
+  text-decoration: none;
+  padding: 12px 4px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--cc-on-primary-container);
+  outline-offset: 2px;
+}

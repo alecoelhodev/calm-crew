@@ -6,7 +6,7 @@
 Simple pattern pages she fills by tapping, with steady songs playing, that you can also print.
 
 ## Scope
-- 10 SVG pages in `assets/coloring/` (placeholders until art is ready), each fillable shape marked `data-region`, plus the **Kiko page** from the `NinoColorear` board (17 regions; eyes and feet not fillable).
+- 10 SVG pages in `public/coloring/` (placeholders until art is ready), each fillable shape marked `data-region`, plus the **Kiko page** from the `NinoColorear` board (17 regions; eyes and feet not fillable).
 - Layout per the `NinoColorear` board: page in a white rounded card, 8-color palette in a white tray below, music toggle and undo top right.
 - `ColoringPageComponent`: inline SVG; a palette of 8 large swatches; tap a region to fill; undo; clear. Works with touch and mouse. Progress saved in `coloringProgress` after each fill.
 - A steady playlist plays while coloring (toggle in the corner).

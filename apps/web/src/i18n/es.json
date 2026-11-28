@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "CalmCrew"
+  },
+  "common": {
+    "back": "Volver",
+    "comingSoonTitle": "Muy pronto",
+    "comingSoonText": "Esta pantalla llega en una próxima versión."
+  },
+  "nav": {
+    "label": "Principal",
+    "prepare": "Prepárate",
+    "sos": "SOS",
+    "reconnect": "Reconecta",
+    "settings": "Ajustes"
+  },
+  "sosButton": {
+    "title": "SOS",
+    "subtitle": "Música en 3 toques"
+  },
+  "home": {
+    "title": "¡Hola!",
+    "subtitle": "¿Cómo va el día?",
+    "quickHelp": "Ayuda rápida",
+    "rumble": "Se está alterando",
+    "rumbleHint": "1 idea",
+    "prepareHeading": "Para preparar",
+    "songTimer": "Temporizador de canción",
+    "getReady": "Prepárate para…",
+    "coloring": "Colorear con calma",
+    "waitingDay": "Plan de espera",
+    "checkInTitle": "Check-in de hoy",
+    "checkInEmpty": "Aún no hay check-in hoy",
+    "backupLabel": "Copia de seguridad",
+    "backupNever": "Aún no has guardado una copia",
+    "backupAction": "Guardar"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "childSection": "Modo niño",
+    "openChild": "Abrir modo niño",
+    "openChildHint": "Pantallas sin texto, para ella",
+    "pin": "PIN para salir",
+    "pinHint": "4 dígitos · cambiar",
+    "volume": "Volumen máximo",
+    "volumeHint": "{{ value }} % en modo niño",
+    "dataSection": "Datos",
+    "saveBackup": "Guardar copia",
+    "saveBackupHint": "Un archivo con todo lo de este teléfono",
+    "saveBackupAction": "Guardar",
+    "restore": "Restaurar copia",
+    "restoreHint": "Reemplaza los datos de este dispositivo",
+    "protect": "Proteger con contraseña",
+    "protectHint": "Recomendado: incluye su voz",
+    "contentSection": "Contenido",
+    "music": "Música y listas",
+    "musicHint": "Tus tres listas",
+    "language": "Idioma",
+    "languageValue": "Español",
+    "safety": "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH. Si alguien corre peligro, llama al 911. En una crisis de salud mental, llama o escribe al 988."
+  },
+  "reconnect": {
+    "title": "Reconecta",
+    "empty": "Aquí verás el registro rápido y el resumen de la semana."
+  },
+  "sosPage": {
+    "close": "Cerrar SOS",
+    "safeTitle": "Primero, a un lugar seguro",
+    "safeText": "Aléjala de escaleras, calles y objetos que puedan lastimar. Quédate cerca.",
+    "dangerLabel": "Si alguien corre peligro:",
+    "call911": "911",
+    "call911Hint": "Emergencias",
+    "call988": "988",
+    "call988Hint": "Llamar o escribir",
+    "placeholder": "La música del SOS llega en la próxima versión."
+  },
+  "child": {
+    "backToParent": "Volver al modo padre"
+  },
+  "prompts": {
+    "welcome": "¡Hola! Vamos a jugar."
+  }
+}

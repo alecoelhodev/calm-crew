@@ -1,0 +1,92 @@
+<header>
+  <h1>{{ 'settings.title' | transloco }}</h1>
+</header>
+
+<main>
+  <section [attr.aria-label]="'settings.childSection' | transloco">
+    <a class="row" routerLink="/nino">
+      <span class="row-icon steady"><calm-icon name="child" /></span>
+      <span class="text">
+        <b>{{ 'settings.openChild' | transloco }}</b>
+        <span>{{ 'settings.openChildHint' | transloco }}</span>
+      </span>
+      <calm-icon class="chevron" name="chevron" />
+    </a>
+    <a class="row" routerLink="/pin">
+      <span class="row-icon"><calm-icon name="lock" /></span>
+      <span class="text">
+        <b>{{ 'settings.pin' | transloco }}</b>
+        <span>{{ 'settings.pinHint' | transloco }}</span>
+      </span>
+      <calm-icon class="chevron" name="chevron" />
+    </a>
+    <div class="row">
+      <span class="row-icon"><calm-icon name="volume" /></span>
+      <span class="text">
+        <b id="volume-label">{{ 'settings.volume' | transloco }}</b>
+        <span>{{ 'settings.volumeHint' | transloco: { value: volume() } }}</span>
+      </span>
+      <mat-slider class="volume" min="20" max="100" step="5">
+        <input
+          matSliderThumb
+          aria-labelledby="volume-label"
+          [value]="volume()"
+          (valueChange)="volume.set($event)"
+        />
+      </mat-slider>
+    </div>
+  </section>
+
+  <section [attr.aria-label]="'settings.dataSection' | transloco">
+    <div class="row">
+      <span class="row-icon sun"><calm-icon name="download" /></span>
+      <span class="text">
+        <b>{{ 'settings.saveBackup' | transloco }}</b>
+        <span>{{ 'settings.saveBackupHint' | transloco }}</span>
+      </span>
+      <a mat-flat-button routerLink="/copia-seguridad">{{
+        'settings.saveBackupAction' | transloco
+      }}</a>
+    </div>
+    <a class="row" routerLink="/copia-seguridad">
+      <span class="row-icon"><calm-icon name="upload" /></span>
+      <span class="text">
+        <b>{{ 'settings.restore' | transloco }}</b>
+        <span>{{ 'settings.restoreHint' | transloco }}</span>
+      </span>
+      <calm-icon class="chevron" name="chevron" />
+    </a>
+    <div class="row">
+      <span class="row-icon"><calm-icon name="lock" /></span>
+      <span class="text">
+        <b id="protect-label">{{ 'settings.protect' | transloco }}</b>
+        <span>{{ 'settings.protectHint' | transloco }}</span>
+      </span>
+      <mat-slide-toggle
+        aria-labelledby="protect-label"
+        [checked]="protectBackup()"
+        (change)="protectBackup.set($event.checked)"
+      />
+    </div>
+  </section>
+
+  <section [attr.aria-label]="'settings.contentSection' | transloco">
+    <a class="row" routerLink="/musica">
+      <span class="row-icon"><calm-icon name="music" /></span>
+      <span class="text">
+        <b>{{ 'settings.music' | transloco }}</b>
+        <span>{{ 'settings.musicHint' | transloco }}</span>
+      </span>
+      <calm-icon class="chevron" name="chevron" />
+    </a>
+    <div class="row">
+      <span class="row-icon"><calm-icon name="language" /></span>
+      <span class="text">
+        <b>{{ 'settings.language' | transloco }}</b>
+        <span>{{ 'settings.languageValue' | transloco }}</span>
+      </span>
+    </div>
+  </section>
+
+  <p class="safety">{{ 'settings.safety' | transloco }}</p>
+</main>
