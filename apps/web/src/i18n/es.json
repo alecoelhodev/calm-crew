@@ -79,5 +79,17 @@
   },
   "prompts": {
     "welcome": "¡Hola! Vamos a jugar."
+  },
+  "kiko": {
+    "label": "Kiko, el loro",
+    "hola": "¡Hola! Soy Kiko."
+  },
+  "dev": {
+    "kikoTitle": "Kiko · variantes (solo desarrollo)",
+    "kikoRed": "Normal · en su rama",
+    "kikoBlue": "Azul",
+    "kikoGreen": "Verde",
+    "kikoPurple": "Morado",
+    "kikoStill": "Quieto"
   }
 }

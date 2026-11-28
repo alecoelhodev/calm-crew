@@ -1,0 +1,135 @@
+@if (interactive()) {
+  <button type="button" [attr.aria-label]="'kiko.label' | transloco" (click)="onTap()">
+    <ng-container [ngTemplateOutlet]="art" />
+  </button>
+} @else {
+  <ng-container [ngTemplateOutlet]="art" />
+}
+
+<ng-template #art>
+  <svg
+    viewBox="0 0 200 240"
+    [attr.width]="size()"
+    [attr.height]="height()"
+    aria-hidden="true"
+    focusable="false"
+  >
+    @if (perch()) {
+      <g>
+        <path class="branch" d="M6 206 C60 198 140 200 196 212" />
+        <path class="leaf" d="M30 203 C22 190 26 180 36 176 C40 188 38 196 30 203 Z" />
+        <path class="leaf" d="M172 208 C182 198 192 198 198 202 C192 210 182 212 172 208 Z" />
+      </g>
+    }
+    <g #hop class="hop">
+      <g>
+        @if (moving()) {
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0 0;0 -4;0 0"
+            dur="2.4s"
+            repeatCount="indefinite"
+          />
+        }
+        <g>
+          @if (moving()) {
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="-4 100 170;4 100 170;-4 100 170"
+              dur="3s"
+              repeatCount="indefinite"
+            />
+          }
+          <path class="blue" d="M90 166 C80 192 78 214 84 232 C92 216 98 194 98 170 Z" />
+          <path class="blue" d="M110 166 C120 192 122 214 116 232 C108 216 102 194 102 170 Z" />
+          <path
+            [attr.fill]="body()"
+            d="M96 168 C92 196 94 220 100 238 C106 220 108 196 104 168 Z"
+          />
+          <path class="yellow" d="M98 196 C98 212 99 226 100 236 C101 226 102 212 102 196 Z" />
+        </g>
+        <ellipse [attr.fill]="body()" cx="100" cy="138" rx="50" ry="52" />
+        <ellipse [attr.fill]="belly()" cx="100" cy="150" rx="30" ry="34" />
+        <ellipse class="feet" cx="87" cy="193" rx="10" ry="6" />
+        <ellipse class="feet" cx="113" cy="193" rx="10" ry="6" />
+        <g #wingLeft class="wing-left">
+          <path class="blue" d="M60 108 C38 120 34 160 50 186 C60 176 70 150 70 120 Z" />
+          <path class="yellow" d="M58 116 C46 130 44 150 50 166 C56 152 62 136 64 120 Z" />
+          <path class="green" d="M50 186 C46 176 46 168 48 160 C52 170 54 178 56 182 Z" />
+        </g>
+        <g #wingRight class="wing-right">
+          <path class="blue" d="M140 108 C162 120 166 160 150 186 C140 176 130 150 130 120 Z" />
+          <path class="yellow" d="M142 116 C154 130 156 150 150 166 C144 152 138 136 136 120 Z" />
+          <path class="green" d="M150 186 C154 176 154 168 152 160 C148 170 146 178 144 182 Z" />
+        </g>
+        <g>
+          @if (moving()) {
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="0 100 100;-4 100 100;0 100 100;3 100 100;0 100 100"
+              dur="5s"
+              repeatCount="indefinite"
+            />
+          }
+          <path class="yellow" d="M90 38 C82 28 80 18 84 10 C90 18 95 27 97 36 Z" />
+          <path [attr.fill]="body()" d="M98 34 C96 20 100 9 108 4 C108 16 106 26 104 34 Z" />
+          <path class="blue" d="M107 37 C113 27 120 20 127 18 C124 27 118 34 111 40 Z" />
+          <circle [attr.fill]="body()" cx="100" cy="74" r="42" />
+          <ellipse class="face" cx="82" cy="74" rx="16" ry="18" />
+          <ellipse class="face" cx="118" cy="74" rx="16" ry="18" />
+          @for (cx of [84, 116]; track cx) {
+            <ellipse class="eye" [attr.cx]="cx" cy="74" rx="9" ry="11">
+              @if (moving()) {
+                <animate
+                  attributeName="ry"
+                  values="11;11;1.5;11"
+                  keyTimes="0;0.9;0.95;1"
+                  dur="4.2s"
+                  repeatCount="indefinite"
+                />
+              }
+            </ellipse>
+          }
+          <circle class="shine" cx="87.5" cy="69.5" r="3.2" />
+          <circle class="shine" cx="119.5" cy="69.5" r="3.2" />
+          <circle class="cheek" cx="72" cy="90" r="6" />
+          <circle class="cheek" cx="128" cy="90" r="6" />
+          <path #beak class="beak-low" d="M90 93 Q100 103 109 95 Q107 108 99 111 Q92 105 90 93 Z" />
+          <path class="beak" d="M85 85 Q100 74 115 85 Q115 101 100 112 Q102 99 85 93 Z" />
+        </g>
+      </g>
+    </g>
+    @if (bubble()) {
+      <g class="bubble">
+        <path
+          class="bubble-shape"
+          d="M150 6 h40 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-22 l-12 12 v-12 h-6 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10 z"
+        />
+        @switch (say()) {
+          @case ('heart') {
+            <path
+              class="heart"
+              d="M170 44 C158 36 156 28 160 22 C164 17 170 19 172 24 C174 19 180 17 184 22 C188 28 184 36 172 44 Z"
+            />
+          }
+          @case ('star') {
+            <path
+              class="star"
+              d="M172 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5 z"
+            />
+          }
+          @default {
+            <g class="note">
+              <path class="note-stem" d="M166 40 V18 l18 -4 v20" />
+              <circle cx="162" cy="40" r="5" />
+              <circle cx="180" cy="36" r="5" />
+            </g>
+          }
+        }
+      </g>
+    }
+  </svg>
+</ng-template>
