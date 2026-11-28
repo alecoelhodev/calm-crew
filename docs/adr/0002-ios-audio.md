@@ -31,6 +31,11 @@ iPhone log not pasted. Result reported by the parent after running the checks in
 
 **No native wrapper.** The installed PWA kept playing on the family's iPhone with the screen locked and no network, moved from one track to the next while locked, showed working lock-screen controls, and survived an app switch and an offline reopen. Release 1 ships as a PWA only; Capacitor stays unused.
 
+## iPhone playback rules (found in R1-07, confirmed on the phone 2026-11-28)
+
+1. **Start playback inside the tap.** iOS blocks `play()` unless it runs in the tap handler itself, and an `await` (IndexedDB, `fetch`) before it is enough to lose the tap. `AudioService.playQueue` and `resume` play a short silent clip synchronously first, which unlocks the shared element for later `play()` calls, including the next tracks with the screen locked. Call them straight from the tap handler.
+2. **Play from blob URLs, not file URLs.** Safari only streams media from servers that answer range requests (206); the Angular service worker cache doesn't. Library tracks are fetched whole and played from a blob URL, the same path as recordings and uploads.
+
 ## Follow-ups
 
 - Headphones and real MP3s weren't tested. Repeat check 1 with both during the R1-13 release gate.
