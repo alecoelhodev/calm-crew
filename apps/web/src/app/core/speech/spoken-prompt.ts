@@ -1,22 +1,31 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, InjectionToken } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import recordedKeys from '../../../content/prompt-recordings.json';
 import { ChildMode } from '../child-mode/child-mode';
 
 export type PromptOutcome = 'recording' | 'speech' | 'silent';
 
+/** Keys that have a recording in public/audio/prompts (from src/content/prompt-recordings.json). */
+export const RECORDED_PROMPTS = new InjectionToken<readonly string[]>('RECORDED_PROMPTS', {
+  factory: () => recordedKeys,
+});
+
 /**
- * Speaks a prompt: the parent's recording at /audio/prompts/<key>.mp3 when it exists,
- * otherwise the device's Spanish text-to-speech reading the same key from es.json.
+ * Speaks a prompt: the parent's recording at /audio/prompts/<key>.mp3 when it is listed in
+ * prompt-recordings.json, otherwise the device's Spanish text-to-speech reading the key from es.json.
+ * Text-to-speech starts synchronously: iOS stays silent if it starts after an await in the tap.
  */
 @Injectable({ providedIn: 'root' })
 export class SpokenPrompt {
   private readonly transloco = inject(TranslocoService);
   private readonly childMode = inject(ChildMode);
+  private readonly recorded = new Set(inject(RECORDED_PROMPTS));
   private current: HTMLAudioElement | null = null;
   private primed = false;
 
   async speak(key: string, onDone?: () => void): Promise<PromptOutcome> {
     this.stop();
+    if (!this.recorded.has(key)) return this.speakText(this.transloco.translate(key), onDone);
     const audio = new Audio(`/audio/prompts/${key}.mp3`);
     audio.volume = this.childMode.volume();
     audio.onended = () => onDone?.();
@@ -55,7 +64,9 @@ export class SpokenPrompt {
   stop(): void {
     this.current?.pause();
     this.current = null;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    // Safari can drop an utterance spoken right after cancel(), so only cancel real speech.
+    if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending))
+      speechSynthesis.cancel();
   }
 
   private speakText(text: string, onDone?: () => void): PromptOutcome {

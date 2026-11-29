@@ -24,4 +24,4 @@ Content is as much work as code. Everything is written and recorded in Spanish, 
 
 - Audio: `apps/web/public/audio/library/<id>.mp3` plus `apps/web/src/content/library-manifest.json` (bundled with the app) with `{ id, file, title, bpm, energy, durationSec, license }`. Three generated placeholder tones (WAV, CC0) are there until real tracks arrive. Use MP3 or AAC for iOS support; check total size against the device storage budget measured in R1-03.
 - Coloring SVGs: `apps/web/public/coloring/<id>.svg`. Each fillable shape has `data-region="<name>"` and starts white with a dark outline.
-- Spoken prompts: `apps/web/public/audio/prompts/<i18n-key>.mp3`. The file name matches the key in `es.json`, so the app plays the recording when it exists and falls back to text-to-speech.
+- Spoken prompts: `apps/web/public/audio/prompts/<i18n-key>.mp3`. The file name matches the key in `es.json`. Add the key to `apps/web/src/content/prompt-recordings.json` so the app plays the recording; unlisted keys use text-to-speech straight away (iOS stays silent if speech starts after waiting for a missing file).
