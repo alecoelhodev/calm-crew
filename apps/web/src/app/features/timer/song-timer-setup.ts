@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 import { newId, Picture, PlaylistKind, pickClosestDuration, Track } from '@calmcrew/domain';
 import { TranslocoPipe } from '@jsverse/transloco';
 import stepOrder from '../../../content/next-step-cards.json';
+import { AudioService } from '../../core/audio/audio-service';
 import { BlobStore } from '../../core/db/blob-store';
 import { Repositories } from '../../core/db/repositories';
 import { Playlists } from '../../core/music/playlists';
@@ -42,8 +43,7 @@ export class SongTimerSetup {
   private readonly prompt = inject(SpokenPrompt);
   private readonly repos = inject(Repositories);
   private readonly blobs = inject(BlobStore);
-  private readonly preview = new Audio();
-  private previewUrl: string | null = null;
+  private readonly audio = inject(AudioService);
 
   protected readonly lengths = LENGTHS;
   protected readonly cardKey = cardKey;
@@ -95,10 +95,7 @@ export class SongTimerSetup {
   protected readonly card = computed(() => this.cards().find((c) => c.id === this.cardId()));
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
-      this.stopPreview();
-      this.prompt.stop();
-    });
+    inject(DestroyRef).onDestroy(() => this.prompt.stop());
   }
 
   protected setLength(length: Length): void {
@@ -127,15 +124,12 @@ export class SongTimerSetup {
   protected async listen(): Promise<void> {
     const card = this.card();
     if (!card) return;
-    this.stopPreview();
+    // iOS only allows audio and speech started inside the tap; both are loaded after an await.
+    this.audio.prime();
+    this.prompt.prime();
     const blob = await this.recordingOf(card);
-    if (!blob) {
-      await this.prompt.speak(cardKey(card, 'now'));
-      return;
-    }
-    this.previewUrl = URL.createObjectURL(blob);
-    this.preview.src = this.previewUrl;
-    await this.preview.play();
+    if (blob) await this.audio.playClip(blob);
+    else await this.prompt.speak(cardKey(card, 'now'));
   }
 
   protected async saveVoice(recording: Recording): Promise<void> {
@@ -166,7 +160,6 @@ export class SongTimerSetup {
     const card = this.card();
     if (!track || !card || this.starting()) return;
     this.starting.set(true);
-    this.stopPreview();
     void this.timer.start(track, card);
   }
 
@@ -186,11 +179,5 @@ export class SongTimerSetup {
     const clip = await this.repos.voiceClip.get(card.voiceClipId);
     if (clip) await this.blobs.delete(clip.fileKey);
     await this.repos.voiceClip.softDelete(card.voiceClipId);
-  }
-
-  private stopPreview(): void {
-    this.preview.pause();
-    if (this.previewUrl) URL.revokeObjectURL(this.previewUrl);
-    this.previewUrl = null;
   }
 }
