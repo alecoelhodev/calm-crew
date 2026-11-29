@@ -4,6 +4,8 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { translocoTesting } from '../testing/transloco-testing';
 import { routes } from './app.routes';
 import { CalmDb } from './core/db/calmcrew-db';
+import { Repositories } from './core/db/repositories';
+import { Playlists } from './core/music/playlists';
 import { SettingsStore } from './core/settings/settings-store';
 
 describe('app routes', () => {
@@ -71,14 +73,65 @@ describe('app routes', () => {
       },
     );
 
+    it('sends the child timer to the child home when no timer is running', async () => {
+      await RouterTestingHarness.create('/nino/temporizador');
+      await new Promise((r) => setTimeout(r));
+      expect(TestBed.inject(Router).url).toBe('/nino');
+    });
+
     it('opens the PIN pad', async () => {
       await RouterTestingHarness.create('/nino/salir');
       expect(TestBed.inject(Router).url).toBe('/nino/salir');
     });
   });
 
-  it.each(['/nino', '/nino/salir'])('keeps %s closed until child mode is on', async (url) => {
-    await RouterTestingHarness.create(url);
-    expect(TestBed.inject(Router).url).toBe('/ajustes');
+  it('song timer: "~3 min" picks the steady track closest to 3 minutes', async () => {
+    const repos = TestBed.inject(Repositories);
+    const playlists = TestBed.inject(Playlists);
+    for (const [id, durationSec] of [
+      ['short', 60],
+      ['three', 170],
+      ['long', 400],
+    ] as const) {
+      await repos.track.put({
+        id,
+        title: id,
+        bpm: 90,
+        energy: 3,
+        source: 'library',
+        fileKey: id,
+        durationSec,
+      });
+      await playlists.add('steady', id);
+    }
+    const harness = await RouterTestingHarness.create('/temporizador');
+    await new Promise((r) => setTimeout(r, 30));
+    harness.detectChanges();
+    const page = harness.routeNativeElement as HTMLElement;
+    const song = () => page.querySelector('.song b')?.textContent?.trim();
+    expect(song()).toBe('short');
+    const radio = [...page.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+    radio.find((b) => b.textContent?.includes('3 min'))?.click();
+    harness.detectChanges();
+    expect(song()).toBe('three');
+    expect(page.querySelectorAll('.card').length).toBe(6);
+    expect(page.querySelector<HTMLButtonElement>('.start')?.disabled).toBe(false);
   });
+
+  it('song timer: Empezar is off until there is a song', async () => {
+    const harness = await RouterTestingHarness.create('/temporizador');
+    await new Promise((r) => setTimeout(r, 30));
+    harness.detectChanges();
+    const page = harness.routeNativeElement as HTMLElement;
+    expect(page.querySelector<HTMLButtonElement>('.start')?.disabled).toBe(true);
+    expect(page.querySelector('a[href="/musica?lista=tranquilo"]')).not.toBeNull();
+  });
+
+  it.each(['/nino', '/nino/salir', '/nino/temporizador'])(
+    'keeps %s closed until child mode is on',
+    async (url) => {
+      await RouterTestingHarness.create(url);
+      expect(TestBed.inject(Router).url).toBe('/ajustes');
+    },
+  );
 });

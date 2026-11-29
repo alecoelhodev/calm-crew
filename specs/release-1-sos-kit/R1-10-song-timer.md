@@ -18,3 +18,10 @@
 
 ## Tests
 - "About N minutes" picks the steady track with the closest duration.
+
+## Decisions (built)
+- "About N minutes" offers ~3 and ~5 min and picks from the Tranquilo list only (`pickClosestDuration`, ties keep playlist order). "Una canción" offers every song in the three lists, Tranquilo first.
+- Next-step cards are `picture` records of kind `schedule` (`src/content/next-step-cards.json`, art in `public/pictures/steps/`), so R2-02 and R3-01 reuse them.
+- The "recorded label" is the parent's voice for a card (button "Grabar mi voz" on the `TemporizadorCancion` board's sixth tile). It is saved as a `voiceClip` with purpose `label` and set on the card's `voiceClipId`; it replaces the spoken "¡Ahora, …!" for that card on every later timer. "Usar la voz del teléfono" removes it.
+- The chime and a recorded label play on the app's one audio element, so they are heard with the screen locked. Text-to-speech after the chime may not be heard while the iPhone is locked; the card is on screen when it is unlocked.
+- Leaving child mode with the PIN stops the timer. A reload of the child timer goes to the child home.

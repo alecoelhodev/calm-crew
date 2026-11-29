@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { translocoTesting } from '../../../testing/transloco-testing';
-import { SpokenPrompt } from './spoken-prompt';
+import { RECORDED_PROMPTS, SpokenPrompt } from './spoken-prompt';
 
 class FakeUtterance {
   static last: FakeUtterance;
@@ -40,12 +40,15 @@ describe('SpokenPrompt', () => {
       cancel: vi.fn(),
       getVoices: () => [{ lang: 'en-US' }, { lang: 'es-MX', name: 'Paulina' }],
     });
-    TestBed.configureTestingModule({ imports: [translocoTesting()] });
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [{ provide: RECORDED_PROMPTS, useValue: ['prompts.welcome'] }],
+    });
   });
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it('plays the recorded prompt when the MP3 exists', async () => {
+  it('plays the recorded prompt when it is listed', async () => {
     const created = stubAudio(() => Promise.resolve());
     const outcome = await TestBed.inject(SpokenPrompt).speak('prompts.welcome');
 
@@ -54,7 +57,14 @@ describe('SpokenPrompt', () => {
     expect(speak).not.toHaveBeenCalled();
   });
 
-  it('falls back to Spanish text-to-speech when the MP3 is missing', async () => {
+  it('speaks an unrecorded prompt in the same tick, without trying a file', async () => {
+    const created = stubAudio(() => Promise.resolve());
+    void TestBed.inject(SpokenPrompt).speak('kiko.hola');
+    expect(speak).toHaveBeenCalledOnce();
+    expect(created).toEqual([]);
+  });
+
+  it('falls back to Spanish text-to-speech when a listed MP3 fails', async () => {
     stubAudio(() => Promise.reject(new DOMException('missing', 'NotSupportedError')));
     const outcome = await TestBed.inject(SpokenPrompt).speak('prompts.welcome');
 
@@ -68,7 +78,7 @@ describe('SpokenPrompt', () => {
     stubAudio(() => Promise.reject(new Error('no file')));
     const prompt = TestBed.inject(SpokenPrompt);
     let done = false;
-    const spoken = prompt.speakToEnd('prompts.welcome').then(() => (done = true));
+    const spoken = prompt.speakToEnd('kiko.hola').then(() => (done = true));
     await new Promise((r) => setTimeout(r, 0));
     expect(done).toBe(false);
     FakeUtterance.last.onend?.();

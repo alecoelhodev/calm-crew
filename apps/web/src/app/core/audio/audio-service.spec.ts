@@ -173,4 +173,19 @@ describe('AudioService', () => {
     await flush();
     expect(service.current()).toBeNull();
   });
+
+  it('playClip stops the queue and resolves when the clip pauses at its end', async () => {
+    const service = TestBed.inject(AudioService);
+    const onEnd = vi.fn();
+    await service.playQueue(['a'], { onEnd });
+    let done = false;
+    const clip = service.playClip(new Blob(['chime'])).then(() => (done = true));
+    await flush();
+    expect(service.current()).toBeNull();
+    expect(done).toBe(false);
+    FakeAudio.last.dispatchEvent(new Event('pause'));
+    await clip;
+    expect(done).toBe(true);
+    expect(onEnd).not.toHaveBeenCalled();
+  });
 });
