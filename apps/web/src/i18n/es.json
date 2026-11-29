@@ -60,7 +60,13 @@
     "safety": "CalmCrew apoya a las familias; no diagnostica ni trata el TDAH. Si alguien corre peligro, llama al 911. En una crisis de salud mental, llama o escribe al 988.",
     "pinHintNone": "Aún no hay PIN · crear",
     "rehearse": "Ensayar el SOS",
-    "rehearseHint": "El mismo camino, para practicar en calma"
+    "rehearseHint": "El mismo camino, para practicar en calma",
+    "mic": "Micrófono para «Kiko repite»",
+    "micHint": "Su voz se queda en este teléfono",
+    "micAllow": "Permitir",
+    "micGranted": "Permitido",
+    "micDenied": "Bloqueado: actívalo en los ajustes del teléfono",
+    "micExplain": "Kiko va a pedir el micrófono. Sirve para que ella hable y Kiko lo repita con voces divertidas. La voz no sale de este teléfono."
   },
   "reconnect": {
     "title": "Reconecta",
@@ -86,6 +92,19 @@
       "coloring": "Colorear a Kiko",
       "repeat": "Kiko repite lo que dices",
       "feelings": "¿Cómo me siento?"
+    },
+    "home": "Inicio",
+    "sayIt": {
+      "talk": "Habla y Kiko lo repite",
+      "stop": "Parar y que Kiko lo repita",
+      "noMic": "Pide a un adulto que active el micrófono.",
+      "voices": "Voz de Kiko",
+      "voice": {
+        "robot": "Voz de robot",
+        "tiny": "Voz chiquita",
+        "giant": "Voz gigante",
+        "none": "Voz de Kiko"
+      }
     }
   },
   "prompts": {

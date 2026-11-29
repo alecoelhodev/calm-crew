@@ -25,3 +25,11 @@ She holds a big mic button, says anything, lets go, and hears it back in a robot
 
 ## Tests
 - Recorder stops at 15 seconds; cleanup keeps only the latest 20 `play` clips.
+
+## Decisions (built)
+- Route `/nino/repite`, opened from the "Kiko repite" tile on the child home. The top-left button goes home (per the board), not to the PIN pad.
+- Mic: a press held 0.5 s or longer stops on release (press-and-hold); a shorter press is a tap, and the next tap stops. Enter/Space toggle it too.
+- Picking a voice replays her last clip in that voice; the speaker button replays it (or says "Habla y Kiko lo repite" when there is none). The last clip is loaded from the device, so it survives leaving the screen.
+- Web Audio sets `navigator.audioSession.type = 'playback'` where supported (Safari 16.4+), so the iPhone's silent switch doesn't mute Kiko. The child-mode volume cap applies through a gain node, which iOS honors.
+- Mic permission: a new Ajustes row, "Micrófono para «Kiko repite»", with **Permitir** (speaks why, then asks). It shows Permitido/Bloqueado where the browser can tell. The row is not on the `Ajustes` board yet: **pending approval**. If the mic is refused in child mode, the mic button turns grey and a spoken line asks for an adult.
+- Pruning soft-deletes the old `voiceClip` records (so a later sync can remove them too) and deletes their audio.

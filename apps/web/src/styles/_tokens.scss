@@ -139,6 +139,32 @@
   --cc-child-ring-track: #eee8ff;
   --cc-child-ring-fill: #9b6bff;
 
+  // Kiko repite (NinoDilo board)
+  --cc-child-sky: #8ed3ff;
+  --cc-child-cloud: rgba(255, 255, 255, 0.7);
+  --cc-child-grass: #7fcb6a;
+  --cc-child-home: #1f4e8c;
+  --cc-mic: #ff5a4e;
+  --cc-mic-recording: #d93a2f;
+  --cc-mic-ring: rgba(255, 255, 255, 0.35);
+  --cc-mic-ring-recording: rgba(255, 90, 78, 0.28);
+  --cc-mic-off: #b9c3d1;
+  --cc-mic-shadow: 0 8px 0 rgba(31, 27, 46, 0.15);
+  --cc-voice-shadow: 0 5px 0 rgba(31, 27, 46, 0.1);
+  --cc-voice-selected: #1f4e8c;
+  --cc-voice-robot-bg: #dde6f2;
+  --cc-voice-tiny-bg: #ffe0e7;
+  --cc-voice-giant-bg: #d3f5df;
+  --cc-voice-none-bg: #ffe1dc;
+  --cc-voice-robot: #8fa3bf;
+  --cc-voice-robot-dark: #4a5a73;
+  --cc-voice-tiny: #ff9eb0;
+  --cc-voice-giant: #3cc97a;
+  --cc-voice-kiko: #e8413c;
+  --cc-voice-kiko-face: #fff6ee;
+  --cc-voice-kiko-beak: #ffe3b3;
+  --cc-voice-eye: #1f1b2e;
+
   // PIN pad (NinoSalir, PinInicial boards)
   --cc-pin-dot: #9c8ce8;
   --cc-shadow-key: 0 1px 3px rgba(31, 27, 46, 0.08);

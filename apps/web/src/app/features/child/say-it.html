@@ -1,0 +1,105 @@
+<svg class="scenery" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <path
+    class="cloud"
+    d="M30 150 a26 26 0 0 1 48 -10 a20 20 0 0 1 34 14 a16 16 0 0 1 -4 30 h-74 a18 18 0 0 1 -4 -34 z"
+  />
+  <path
+    class="cloud"
+    d="M276 96 a22 22 0 0 1 40 -8 a17 17 0 0 1 28 12 a13 13 0 0 1 -3 25 h-62 a15 15 0 0 1 -3 -29 z"
+  />
+  <path class="grass" d="M-10 560 C80 520 300 520 400 560 V844 H-10 Z" />
+</svg>
+
+<header>
+  <a class="round" routerLink="/nino" [attr.aria-label]="'child.home' | transloco">
+    <calm-icon name="home" [size]="30" />
+  </a>
+  <button
+    type="button"
+    class="round"
+    [attr.aria-label]="'child.listenAgain' | transloco"
+    (click)="replay()"
+  >
+    <calm-icon name="speaker" [size]="30" />
+  </button>
+</header>
+
+<div class="kiko">
+  <calm-kiko [size]="voice().size" [body]="voice().body" [perch]="true" />
+</div>
+
+<div class="stage">
+  <div class="ring" [class.on]="recording()">
+    <button
+      type="button"
+      class="mic"
+      [class.on]="recording()"
+      [class.off]="denied()"
+      [attr.aria-label]="micLabel() | transloco"
+      [attr.aria-pressed]="recording()"
+      (pointerdown)="press($event)"
+      (pointerup)="release()"
+      (pointercancel)="release()"
+      (click)="keyToggle($event)"
+      (contextmenu)="$event.preventDefault()"
+    >
+      @if (recording()) {
+        <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true">
+          <rect class="white" x="6" y="6" width="12" height="12" rx="3" />
+        </svg>
+      } @else {
+        <svg width="80" height="80" viewBox="0 0 64 64" aria-hidden="true">
+          <rect class="white" x="22" y="6" width="20" height="34" rx="10" />
+          <path class="white-line" d="M12 30a20 20 0 0 0 40 0M32 50v8M22 58h20" />
+        </svg>
+      }
+    </button>
+  </div>
+</div>
+
+<div class="voices" role="radiogroup" [attr.aria-label]="'child.sayIt.voices' | transloco">
+  @for (v of voices; track v.effect) {
+    <button
+      type="button"
+      role="radio"
+      class="voice"
+      [class]="v.effect"
+      [attr.aria-checked]="v === voice()"
+      [attr.aria-label]="'child.sayIt.voice.' + v.effect | transloco"
+      (click)="pick(v)"
+    >
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        @switch (v.effect) {
+          @case ('robot') {
+            <rect class="robot" x="8" y="12" width="32" height="28" rx="6" />
+            <rect class="white" x="15" y="20" width="6" height="6" rx="1" />
+            <rect class="white" x="27" y="20" width="6" height="6" rx="1" />
+            <path class="white-line thin" d="M17 33h14" />
+            <path class="antenna" d="M24 12V5" />
+            <circle class="red" cx="24" cy="5" r="3" />
+          }
+          @case ('tiny') {
+            <circle class="tiny" cx="24" cy="30" r="10" />
+            <circle class="eye" cx="21" cy="28" r="1.8" />
+            <circle class="eye" cx="27" cy="28" r="1.8" />
+            <path class="beak" d="M22 32 l2 3 2 -3 z" />
+          }
+          @case ('giant') {
+            <circle class="giant" cx="24" cy="25" r="21" />
+            <circle class="eye" cx="16" cy="21" r="3.4" />
+            <circle class="eye" cx="32" cy="21" r="3.4" />
+            <path class="beak" d="M17 31 l7 9 7 -9 z" />
+          }
+          @default {
+            <circle class="kiko-face" cx="24" cy="25" r="16" />
+            <circle class="face-patch" cx="18" cy="22" r="5" />
+            <circle class="face-patch" cx="30" cy="22" r="5" />
+            <circle class="eye" cx="18.5" cy="22" r="2.6" />
+            <circle class="eye" cx="29.5" cy="22" r="2.6" />
+            <path class="kiko-beak" d="M19 29 Q24 25 29 29 Q28 35 24 38 Q24 33 19 31 Z" />
+          }
+        }
+      </svg>
+    </button>
+  }
+</div>
