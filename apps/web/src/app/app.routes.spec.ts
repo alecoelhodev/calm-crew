@@ -79,6 +79,19 @@ describe('app routes', () => {
       expect(TestBed.inject(Router).url).toBe('/nino');
     });
 
+    it('the "Kiko repite" tile opens the say-it screen with the mic and four voices', async () => {
+      const harness = await RouterTestingHarness.create('/nino');
+      const tile = harness.routeNativeElement?.querySelector<HTMLButtonElement>('.tile.repeat');
+      tile?.click();
+      await new Promise((r) => setTimeout(r, 30));
+      harness.detectChanges();
+      expect(TestBed.inject(Router).url).toBe('/nino/repite');
+      const page = harness.routeNativeElement as HTMLElement;
+      expect(page.querySelector('button.mic')).not.toBeNull();
+      expect(page.querySelectorAll('[role="radio"]').length).toBe(4);
+      expect(page.querySelector('a[href="/nino"]')).not.toBeNull();
+    });
+
     it('opens the PIN pad', async () => {
       await RouterTestingHarness.create('/nino/salir');
       expect(TestBed.inject(Router).url).toBe('/nino/salir');
@@ -127,7 +140,7 @@ describe('app routes', () => {
     expect(page.querySelector('a[href="/musica?lista=tranquilo"]')).not.toBeNull();
   });
 
-  it.each(['/nino', '/nino/salir', '/nino/temporizador'])(
+  it.each(['/nino', '/nino/salir', '/nino/temporizador', '/nino/repite'])(
     'keeps %s closed until child mode is on',
     async (url) => {
       await RouterTestingHarness.create(url);

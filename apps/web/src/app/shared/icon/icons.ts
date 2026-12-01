@@ -8,6 +8,7 @@ export const ICONS = {
   heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
   settings: `M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12${circle(16, 6, 2)}${circle(10, 12, 2)}${circle(18, 18, 2)}`,
   back: 'M19 12H5M11 6l-6 6 6 6',
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
   forward: 'M5 12h14M13 6l6 6-6 6',
   chevron: 'M9 6l6 6-6 6',
   pulse: 'M3 12h3l2-5 4 10 2-5h7',

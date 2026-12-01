@@ -7,7 +7,15 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { ChildMode } from '../../core/child-mode/child-mode';
 import { PinLock } from '../../core/pin/pin-lock';
 import { SettingsStore } from '../../core/settings/settings-store';
+import { SpokenPrompt } from '../../core/speech/spoken-prompt';
 import { Icon } from '../../shared/icon/icon';
+
+const MIC_HINT: Record<PermissionState | 'unknown', string> = {
+  granted: 'settings.micGranted',
+  denied: 'settings.micDenied',
+  prompt: 'settings.micHint',
+  unknown: 'settings.micHint',
+};
 
 /** Ajustes, canvas board `Ajustes`. Backup rows are wired in R1-12. */
 @Component({
@@ -24,9 +32,37 @@ export class Settings {
   protected readonly hasPin = inject(PinLock).hasPin;
   protected readonly volume = computed(() => this.settings.value()?.childVolumeCap ?? 60);
   protected readonly protectBackup = signal(true);
+  private readonly prompt = inject(SpokenPrompt);
+  /** `unknown` where the browser can't tell (no Permissions API for the mic). */
+  protected readonly mic = signal<PermissionState | 'unknown'>('unknown');
+  protected readonly micHint = computed(() => MIC_HINT[this.mic()]);
 
   constructor() {
     void this.settings.load();
+    void this.watchMic();
+  }
+
+  /** The parent grants the mic for "Kiko repite" here, with a spoken explanation (R1-11). */
+  protected async allowMic(): Promise<void> {
+    void this.prompt.speak('settings.micExplain');
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+      this.mic.set('granted');
+    } catch (error) {
+      console.error('Microphone refused.', error);
+      this.mic.set('denied');
+    }
+  }
+
+  private async watchMic(): Promise<void> {
+    try {
+      const status = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+      this.mic.set(status.state);
+      status.onchange = () => this.mic.set(status.state);
+    } catch {
+      // Older Safari can't query the mic; the row then just offers "Permitir".
+    }
   }
 
   protected setVolume(value: number): void {

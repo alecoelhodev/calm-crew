@@ -35,6 +35,18 @@
         />
       </mat-slider>
     </div>
+    <div class="row">
+      <span class="row-icon"><calm-icon name="mic" /></span>
+      <span class="text">
+        <b>{{ 'settings.mic' | transloco }}</b>
+        <span>{{ micHint() | transloco }}</span>
+      </span>
+      @if (mic() !== 'granted') {
+        <button mat-flat-button type="button" (click)="allowMic()">
+          {{ 'settings.micAllow' | transloco }}
+        </button>
+      }
+    </div>
   </section>
 
   <section [attr.aria-label]="'settings.dataSection' | transloco">

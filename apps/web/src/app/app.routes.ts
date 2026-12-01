@@ -27,6 +27,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/child/child-timer').then((m) => m.ChildTimer),
   },
   {
+    path: 'nino/repite',
+    canActivate: [childOnlyGuard],
+    loadComponent: () => import('./features/child/say-it').then((m) => m.SayIt),
+  },
+  {
     path: 'nino/salir',
     canActivate: [childOnlyGuard],
     loadComponent: () => import('./features/child/child-exit').then((m) => m.ChildExit),
