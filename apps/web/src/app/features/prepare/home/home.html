@@ -36,9 +36,11 @@
     </div>
   </section>
 
-  <section class="backup" [attr.aria-label]="'home.backupLabel' | transloco">
-    <calm-icon name="download" />
-    <span class="backup-text">{{ 'home.backupNever' | transloco }}</span>
-    <a routerLink="/ajustes">{{ 'home.backupAction' | transloco }}</a>
-  </section>
+  @if (backupReminder(); as r) {
+    <section class="backup" [attr.aria-label]="'home.backupLabel' | transloco">
+      <calm-icon name="download" />
+      <span class="backup-text">{{ r.key | transloco: { days: r.days } }}</span>
+      <a routerLink="/copia-seguridad">{{ 'home.backupAction' | transloco }}</a>
+    </section>
+  }
 </main>

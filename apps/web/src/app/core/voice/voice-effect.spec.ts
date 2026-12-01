@@ -16,7 +16,7 @@ function fakeContext() {
       log.push(`${name}->${target.name ?? 'param'}`);
       return target;
     },
-    disconnect() {},
+    disconnect: vi.fn(),
   });
   let source: { onended: (() => void) | null; [key: string]: unknown } | undefined;
   class Context {
@@ -39,7 +39,7 @@ function fakeContext() {
       return { ...n, gain: { ...param('gain'), name: 'gainParam' } };
     }
     createOscillator() {
-      return { ...node('osc'), frequency: param('hz'), start() {}, stop() {} };
+      return { ...node('osc'), frequency: param('hz'), start: vi.fn(), stop: vi.fn() };
     }
   }
   return { Context, log };
