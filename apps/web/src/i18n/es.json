@@ -33,7 +33,8 @@
     "checkInEmpty": "Aún no hay check-in hoy",
     "backupLabel": "Copia de seguridad",
     "backupNever": "Aún no has guardado una copia",
-    "backupAction": "Guardar"
+    "backupAction": "Guardar",
+    "backupOld": "Última copia hace {{ days }} días"
   },
   "settings": {
     "title": "Ajustes",
@@ -50,8 +51,6 @@
     "saveBackupAction": "Guardar",
     "restore": "Restaurar copia",
     "restoreHint": "Reemplaza los datos de este dispositivo",
-    "protect": "Proteger con contraseña",
-    "protectHint": "Recomendado: incluye su voz",
     "contentSection": "Contenido",
     "music": "Música y listas",
     "musicHint": "Tus tres listas",
@@ -308,6 +307,44 @@
         "line": "Cuando termine la canción, salimos de casa.",
         "now": "¡Ahora, salimos!"
       }
+    }
+  },
+  "backup": {
+    "title": "Copia de seguridad",
+    "saveTitle": "Guardar copia",
+    "saveText": "Un solo archivo con todo lo de este teléfono. Guárdalo en tus archivos o en tu nube.",
+    "songs": "{{ count }} canciones",
+    "recordings": "{{ count }} grabaciones",
+    "drawings": "{{ count }} dibujos",
+    "size": "≈ {{ mb }} MB",
+    "password": "Contraseña de la copia",
+    "showPassword": "Mostrar contraseña",
+    "passwordHint": "Recomendado: la copia incluye su voz. Sin la contraseña no se puede abrir.",
+    "save": "Guardar copia",
+    "working": "Preparando la copia…",
+    "saveFile": "Guardar el archivo",
+    "saved": "Copia guardada",
+    "saveFailed": "No se pudo preparar la copia. Inténtalo de nuevo.",
+    "restoreTitle": "Restaurar copia",
+    "choose": "Elegir archivo",
+    "chooseOther": "Elegir otro archivo",
+    "reading": "Revisando…",
+    "locked": "Protegida con contraseña",
+    "invalid": "No se puede usar",
+    "valid": "Válida · {{ songs }} canciones · {{ recordings }} grabaciones",
+    "open": "Abrir",
+    "replaceWarning": "Reemplaza todo lo que hay en este teléfono. Si algo falla, no se cambia nada.",
+    "restore": "Restaurar",
+    "restored": "Copia restaurada",
+    "newPin": "Crear un PIN para el modo niño",
+    "errors": {
+      "tooBig": "El archivo pesa más de 1 GB. No es una copia de CalmCrew.",
+      "notBackup": "Este archivo no es una copia de CalmCrew.",
+      "newerVersion": "Esta copia es de una versión más nueva de CalmCrew. Actualiza la app y vuelve a intentarlo.",
+      "damaged": "El archivo está dañado o fue modificado. No se cambió nada.",
+      "missingFile": "A la copia le falta una grabación o canción. No se cambió nada.",
+      "wrongPassword": "La contraseña no es correcta.",
+      "failed": "No se pudo restaurar. No se cambió nada."
     }
   }
 }

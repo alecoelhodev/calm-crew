@@ -57,6 +57,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/settings/pin-setup/pin-setup').then((m) => m.PinSetup),
   },
   {
+    path: 'copia-seguridad',
+    canActivate: [parentOnlyGuard],
+    loadComponent: () => import('./features/backup/backup-page').then((m) => m.BackupPage),
+  },
+  {
     path: '',
     canActivate: [parentOnlyGuard],
     loadComponent: () => import('./layout/parent-shell/parent-shell').then((m) => m.ParentShell),

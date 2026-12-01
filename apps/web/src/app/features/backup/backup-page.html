@@ -1,0 +1,148 @@
+<calm-sub-header [title]="'backup.title' | transloco" backLink="/ajustes" />
+
+<main>
+  <section aria-labelledby="save-h">
+    <h2 id="save-h">{{ 'backup.saveTitle' | transloco }}</h2>
+    <p>{{ 'backup.saveText' | transloco }}</p>
+    @if (summary(); as s) {
+      <div class="pills">
+        <span class="pill">{{ 'backup.songs' | transloco: { count: s.songs } }}</span>
+        <span class="pill">{{ 'backup.recordings' | transloco: { count: s.recordings } }}</span>
+        @if (s.drawings) {
+          <span class="pill">{{ 'backup.drawings' | transloco: { count: s.drawings } }}</span>
+        }
+        <span class="pill">{{ 'backup.size' | transloco: { mb: megabytes(s.bytes) } }}</span>
+      </div>
+    }
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'backup.password' | transloco }}</mat-label>
+      <input
+        matInput
+        autocomplete="new-password"
+        [type]="showPassword() ? 'text' : 'password'"
+        [value]="password()"
+        (input)="password.set($any($event.target).value)"
+      />
+      <button
+        matSuffix
+        type="button"
+        class="eye"
+        [attr.aria-label]="'backup.showPassword' | transloco"
+        [attr.aria-pressed]="showPassword()"
+        (click)="showPassword.set(!showPassword())"
+      >
+        <calm-icon name="eye" />
+      </button>
+      <mat-hint>{{ 'backup.passwordHint' | transloco }}</mat-hint>
+    </mat-form-field>
+
+    @switch (saveState()) {
+      @case ('needsTap') {
+        <button type="button" class="primary" (click)="deliver()">
+          <calm-icon name="download" />{{ 'backup.saveFile' | transloco }}
+        </button>
+      }
+      @case ('saved') {
+        <p class="ok" role="status"><calm-icon name="check" />{{ 'backup.saved' | transloco }}</p>
+      }
+      @default {
+        <button
+          type="button"
+          class="primary"
+          [disabled]="saveState() === 'working'"
+          (click)="save()"
+        >
+          <calm-icon name="download" />
+          {{ (saveState() === 'working' ? 'backup.working' : 'backup.save') | transloco }}
+        </button>
+      }
+    }
+    @if (saveFailed()) {
+      <p class="error" role="alert">{{ 'backup.saveFailed' | transloco }}</p>
+    }
+  </section>
+
+  <section aria-labelledby="restore-h">
+    <h2 id="restore-h">{{ 'backup.restoreTitle' | transloco }}</h2>
+
+    @if (restoreState() === 'restored') {
+      <p class="ok" role="status"><calm-icon name="check" />{{ 'backup.restored' | transloco }}</p>
+      @if (!hasPin()) {
+        <a class="secondary" routerLink="/pin">{{ 'backup.newPin' | transloco }}</a>
+      }
+    } @else {
+      @if (chosenName()) {
+        <div class="file">
+          <span class="file-icon"><calm-icon name="file" /></span>
+          <span class="text">
+            <b>{{ chosenName() }}</b>
+            <span>
+              @switch (restoreState()) {
+                @case ('reading') {
+                  {{ 'backup.reading' | transloco }}
+                }
+                @case ('locked') {
+                  {{ 'backup.locked' | transloco }}
+                }
+                @case ('idle') {
+                  {{ 'backup.invalid' | transloco }}
+                }
+                @default {
+                  @if (chosenSummary(); as s) {
+                    {{ 'backup.valid' | transloco: { songs: s.songs, recordings: s.recordings } }}
+                  }
+                }
+              }
+            </span>
+          </span>
+          @if (chosenSummary()) {
+            <calm-icon class="valid" name="check" />
+          }
+        </div>
+      }
+
+      @if (restoreError(); as e) {
+        <p class="error" role="alert">{{ 'backup.errors.' + e | transloco }}</p>
+      }
+
+      @if (restoreState() === 'locked') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'backup.password' | transloco }}</mat-label>
+          <input
+            matInput
+            type="password"
+            autocomplete="off"
+            [value]="restorePassword()"
+            (input)="restorePassword.set($any($event.target).value)"
+            (keydown.enter)="unlock()"
+          />
+        </mat-form-field>
+        <button type="button" class="primary" [disabled]="!restorePassword()" (click)="unlock()">
+          {{ 'backup.open' | transloco }}
+        </button>
+      }
+
+      @if (restoreState() === 'valid' || restoreState() === 'restoring') {
+        <p class="warning">{{ 'backup.replaceWarning' | transloco }}</p>
+        <button
+          type="button"
+          class="secondary"
+          [disabled]="restoreState() === 'restoring'"
+          (click)="restore()"
+        >
+          {{ 'backup.restore' | transloco }}
+        </button>
+      }
+
+      @if (restoreState() !== 'reading' && restoreState() !== 'restoring') {
+        <label class="pick">
+          <!-- No accept filter: iOS greys out files with an extension it doesn't know. -->
+          <input type="file" (change)="choose($any($event.target))" />
+          <calm-icon name="upload" />
+          <b>{{ (chosenName() ? 'backup.chooseOther' : 'backup.choose') | transloco }}</b>
+        </label>
+      }
+    }
+  </section>
+</main>

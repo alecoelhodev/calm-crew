@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -17,10 +16,10 @@ const MIC_HINT: Record<PermissionState | 'unknown', string> = {
   unknown: 'settings.micHint',
 };
 
-/** Ajustes, canvas board `Ajustes`. Backup rows are wired in R1-12. */
+/** Ajustes, canvas board `Ajustes`. */
 @Component({
   selector: 'calm-settings',
-  imports: [RouterLink, TranslocoPipe, Icon, MatButton, MatSlider, MatSliderThumb, MatSlideToggle],
+  imports: [RouterLink, TranslocoPipe, Icon, MatButton, MatSlider, MatSliderThumb],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +30,6 @@ export class Settings {
   private readonly router = inject(Router);
   protected readonly hasPin = inject(PinLock).hasPin;
   protected readonly volume = computed(() => this.settings.value()?.childVolumeCap ?? 60);
-  protected readonly protectBackup = signal(true);
   private readonly prompt = inject(SpokenPrompt);
   /** `unknown` where the browser can't tell (no Permissions API for the mic). */
   protected readonly mic = signal<PermissionState | 'unknown'>('unknown');
