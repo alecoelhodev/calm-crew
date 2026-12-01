@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { setAudioSession } from './audio-session';
 
 export const MAX_CLIP_MS = 15_000;
 
@@ -23,6 +24,7 @@ export class VoiceRecorder {
   async start(): Promise<{ clip: Promise<Blob> }> {
     if (this.recording() || this.opening) throw new Error('Already recording.');
     this.opening = true;
+    setAudioSession('play-and-record');
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } finally {

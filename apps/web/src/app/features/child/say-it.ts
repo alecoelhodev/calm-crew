@@ -79,8 +79,9 @@ export class SayIt {
       this.recorder.stop();
       return;
     }
-    // Unlock audio inside the tap (iOS), before the mic prompt's await.
+    // Unlock audio and speech inside the tap (iOS), before the mic prompt's await.
     this.effects.unlock();
+    this.prompt.prime();
     this.pressedAt = performance.now();
     this.pressStarted = true;
     void this.record();
@@ -100,6 +101,7 @@ export class SayIt {
       return;
     }
     this.effects.unlock();
+    this.prompt.prime();
     void this.record();
   }
 

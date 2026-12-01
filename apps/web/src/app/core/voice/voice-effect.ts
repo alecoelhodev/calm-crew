@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { VoiceEffect } from '@calmcrew/domain';
 import { ChildMode } from '../child-mode/child-mode';
+import { setAudioSession } from './audio-session';
 
 export const PLAYBACK_RATE: Record<VoiceEffect, number> = {
   tiny: 1.6,
@@ -18,13 +19,8 @@ export class VoiceEffects {
   private context?: AudioContext;
   private current?: AudioBufferSourceNode;
 
-  /**
-   * Call straight from a tap: iOS only lets an AudioContext start inside one. It also asks
-   * iOS to play through the silent switch, which mutes Web Audio otherwise.
-   */
+  /** Call straight from a tap: iOS only lets an AudioContext start inside one. */
   unlock(): void {
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session) session.type = 'playback';
     this.context ??= new AudioContext();
     void this.context.resume();
   }
@@ -32,6 +28,8 @@ export class VoiceEffects {
   /** Plays the clip with the effect; resolves when it ends or is stopped. */
   async play(blob: Blob, effect: VoiceEffect): Promise<void> {
     this.stop();
+    // Plays through the silent switch, which mutes Web Audio otherwise.
+    setAudioSession('playback');
     this.unlock();
     const context = this.context!;
     const buffer = await context.decodeAudioData(await blob.arrayBuffer());
