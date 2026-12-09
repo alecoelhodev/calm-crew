@@ -13,4 +13,6 @@ export interface Settings extends BaseEntity {
   /** 20–100, the loudest child mode may play, in percent. */
   childVolumeCap: number;
   language: 'es';
+  /** When the last backup file was saved; the parent home reminds after 7 days (R1-12). */
+  lastBackupAt: string | null;
 }

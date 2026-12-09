@@ -68,18 +68,6 @@
       </span>
       <calm-icon class="chevron" name="chevron" />
     </a>
-    <div class="row">
-      <span class="row-icon"><calm-icon name="lock" /></span>
-      <span class="text">
-        <b id="protect-label">{{ 'settings.protect' | transloco }}</b>
-        <span>{{ 'settings.protectHint' | transloco }}</span>
-      </span>
-      <mat-slide-toggle
-        aria-labelledby="protect-label"
-        [checked]="protectBackup()"
-        (change)="protectBackup.set($event.checked)"
-      />
-    </div>
   </section>
 
   <section [attr.aria-label]="'settings.contentSection' | transloco">

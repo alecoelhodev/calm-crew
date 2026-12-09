@@ -5,7 +5,7 @@ import { Draft, Repository } from '../db/repository';
 
 const SETTINGS_ID = 'device';
 
-const DEFAULTS: Draft<Settings> = {
+export const SETTINGS_DEFAULTS: Draft<Settings> = {
   id: SETTINGS_ID,
   pinHash: null,
   pinSalt: null,
@@ -15,6 +15,7 @@ const DEFAULTS: Draft<Settings> = {
   childMode: false,
   childVolumeCap: 60,
   language: 'es',
+  lastBackupAt: null,
 };
 
 /** The single settings record, loaded once and kept in a signal. */
@@ -32,21 +33,27 @@ export class SettingsStore {
     const cached = this.current();
     if (cached) return cached;
     this.loading ??= this.db
-      .transaction(
-        'rw',
-        this.db.settings,
-        async () => (await this.repo.get(SETTINGS_ID)) ?? this.repo.put(DEFAULTS),
-      )
+      .transaction('rw', this.db.settings, async () => {
+        const stored = await this.repo.get(SETTINGS_ID);
+        // Records saved before a field existed get its default.
+        return stored ? { ...SETTINGS_DEFAULTS, ...stored } : this.repo.put(SETTINGS_DEFAULTS);
+      })
       .finally(() => (this.loading = undefined));
     const settings = await this.loading;
     this.current.update((value) => value ?? settings);
     return this.current() ?? settings;
   }
 
+  /** Drops the cached record, after a restore replaced it. */
+  async reload(): Promise<Settings> {
+    this.current.set(undefined);
+    return this.load();
+  }
+
   async update(patch: Partial<Omit<Draft<Settings>, 'id'>>): Promise<Settings> {
     const saved = await this.db.transaction('rw', this.db.settings, async () => {
-      const latest = (await this.repo.get(SETTINGS_ID)) ?? DEFAULTS;
-      return this.repo.put({ ...latest, ...patch });
+      const latest = await this.repo.get(SETTINGS_ID);
+      return this.repo.put({ ...SETTINGS_DEFAULTS, ...latest, ...patch });
     });
     this.current.set(saved);
     return saved;

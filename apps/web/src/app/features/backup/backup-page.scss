@@ -1,0 +1,208 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background: var(--cc-surface);
+  color: var(--cc-ink);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+section {
+  background: var(--cc-card);
+  border-radius: var(--cc-radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+section > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cc-muted-strong);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  background: var(--cc-primary-container-soft);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cc-muted-strong);
+  display: flex;
+  align-items: center;
+}
+
+.eye {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--cc-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.eye[aria-pressed='true'] {
+  color: var(--cc-primary);
+}
+
+.primary,
+.secondary {
+  height: 52px;
+  border-radius: 26px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.primary {
+  border: 0;
+  background: var(--cc-primary);
+  color: var(--cc-on-primary);
+}
+
+.secondary {
+  border: 2px solid var(--cc-outline-dashed);
+  background: var(--cc-card);
+  color: var(--cc-primary-text);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cc-surface);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.file-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cc-primary-container-soft);
+  color: var(--cc-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.text b {
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.text span {
+  font-size: 13px;
+  color: var(--cc-muted);
+}
+
+.valid {
+  color: var(--cc-on-success-container);
+}
+
+.warning,
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--cc-rumble-bg);
+  color: var(--cc-rumble-text);
+}
+
+.warning {
+  border: 1.5px solid var(--cc-rumble-border);
+}
+
+.ok {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--cc-success-container);
+  color: var(--cc-on-success-container);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  border-radius: 26px;
+  border: 1.5px dashed var(--cc-outline-dashed);
+  color: var(--cc-primary-text);
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick b {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.pick:focus-within,
+.eye:focus-visible,
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid var(--cc-on-primary-container);
+  outline-offset: 2px;
+}
